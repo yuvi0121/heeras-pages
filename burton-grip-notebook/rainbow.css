@@ -1,0 +1,8 @@
+.rainbow-wrap{max-width:100%}
+#rainbow-svg{max-width:100%;height:auto;background:#0e1130;border:1px solid #3a4066;border-radius:8px;margin-top:.5rem}
+#rainbow-svg .band{fill:none;stroke-width:9;cursor:pointer}
+#rainbow-svg .band:hover{stroke-width:11}
+#rainbow-svg .band.on{stroke:#fff}
+#rainbow-svg text{fill:#e6e8f5;font-size:11px;font-family:inherit}
+.rainbow-btns button{background:#ffd86b;color:#222;border:0;border-radius:6px;padding:.4rem .8rem;margin:.3rem .3rem 0 0;font-family:inherit;cursor:pointer;min-height:44px}
+.rainbow-btns button:active{background:#e8bd4a}

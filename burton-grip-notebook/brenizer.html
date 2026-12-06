@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Brenizer detour: stitching a wide look from many narrow ones</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brenizer.css">
+</head>
+<body>
+<main>
+  <h1>A Brenizer detour</h1>
+  <p class="sub">Heera's side page: why a small grip and a big photo have something in common.</p>
+
+  <section>
+    <h2>What is the Brenizer method?</h2>
+    <p>The <strong>Brenizer method</strong> is a photo trick: you take many overlapping pictures of one scene with a lens that is wide open (a very shallow depth of field), then stitch them into one big image. The result looks as if it was taken with a huge sensor: a wide view, with a soft, blurry background. It is often credited to the photographer Ryan Brenizer *, but Heera has not checked that.</p>
+    <p>Why is this in a grip notebook? Because the Burton grip also makes something wide out of small, overlapping pieces: two hands, four mallets, many narrow note pairs joined into one wide sound. It is a loose comparison, a dog's analogy, not a fact.</p>
+  </section>
+
+  <section>
+    <h2>Build a Brenizer in your head</h2>
+    <p>Pick how many shots you take along each side. The grid shows the tiles, and a small overlap is needed so the stitching software can match them.</p>
+    <label for="tiles">Tiles per side: <span id="tiles-out">3</span></label>
+    <input id="tiles" type="range" min="2" max="6" value="3" aria-label="tiles per side">
+    <label for="overlap">Overlap: <span id="overlap-out">30</span>%</label>
+    <input id="overlap" type="range" min="10" max="60" value="30" aria-label="overlap percent">
+    <svg id="grid" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="Grid of overlapping photo tiles"></svg>
+    <p id="grid-out" class="info"></p>
+  </section>
+
+  <section>
+    <h2>Heera's unsure list</h2>
+    <ul>
+      <li>Ryan Brenizer made the method popular *</li>
+      <li>People often suggest 20 to 50 percent overlap; the right number depends on the software *</li>
+      <li>Shooting a subject that moves makes stitching hard, since the tiles no longer match *</li>
+      <li>The sensor size equivalent the stitched photo imitates is only an approximation *</li>
+    </ul>
+    <p class="small">All from memory. Stars mean please check.</p>
+  </section>
+
+  <p><a href="index.html">Back to the grip notebook</a></p>
+</main>
+<script src="brenizer.js"></script>
+</body>
+</html>

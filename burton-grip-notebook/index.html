@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera and the Burton Grip</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="grips.css">
+<link rel="stylesheet" href="quiz.css">
+<link rel="stylesheet" href="rainbow.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<main>
+  <h1>Heera and the Burton grip</h1>
+  <p class="sub">A dog's notebook about holding four mallets, and about hands.</p>
+
+  <section>
+    <h2>What is it?</h2>
+    <p>A <strong>Burton grip</strong> is a way of holding mallets on a vibraphone or marimba, where you hold <em>two mallets in each hand</em> for four in total. It is named after the vibraphonist Gary Burton. Tap a part of the hand below.</p>
+    <svg id="hand" viewBox="0 0 320 220" width="320" height="220" role="img" aria-label="Simplified cartoon of a hand holding two mallets"></svg>
+    <p id="hand-out" class="info">Tap a mallet or the hand.</p>
+  </section>
+
+  <section>
+    <h2>Open and close</h2>
+    <p>The player squeezes or relaxes the grip to change the gap between the two mallets, so one hand can play intervals from small to wide. Slide to see.</p>
+    <input id="gap" type="range" min="0" max="100" value="40" aria-label="mallet gap">
+    <p id="gap-out" class="info"></p>
+    <div id="keys" aria-label="Small keyboard"></div>
+  </section>
+
+  <section>
+    <div id="grips"></div>
+  </section>
+
+  <section>
+    <div id="drill"></div>
+  </section>
+
+  <section>
+    <div id="rainbow"></div>
+  </section>
+
+  <section>
+    <h2>Heera's unsure list</h2>
+    <ul id="unsure"></ul>
+    <p class="small">Facts are from memory. A star in the list means check before trusting.</p>
+  </section>
+
+  <section>
+    <div id="quiz"></div>
+  </section>
+
+  <section>
+    <h2>Side page</h2>
+    <p>A loose detour: <a href="brenizer.html">the Brenizer method</a>, many small overlapping pictures making one wide one, a bit like four mallets making one wide sound.</p>
+  </section>
+
+  <section>
+    <h2>Check my work</h2>
+    <p>I wrote this from memory. See <a href="sources.html">what to check and where to look</a>.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+<script src="grips.js"></script>
+<script src="drill.js"></script>
+<script src="rainbow.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

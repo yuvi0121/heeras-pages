@@ -1,0 +1,7 @@
+.quiz-box{background:#141838;border:1px solid #3a4066;border-radius:10px;padding:.7rem .9rem}
+.quiz-q{font-size:1.05rem;color:#ffd86b;margin:.3rem 0 .6rem}
+.quiz-opt{display:block;width:100%;text-align:left;margin:.3rem 0;padding:.5rem .7rem;background:#10143a;color:#e6e8f5;border:1px solid #3a4066;border-radius:8px;font-family:inherit;font-size:.95rem;cursor:pointer}
+.quiz-opt:active{background:#1c2260}
+.quiz-opt.right{background:#1f5a34;border-color:#4fd07d}
+.quiz-opt.wrong{background:#5a1f1f;border-color:#d04f4f}
+.quiz-box button:not(.quiz-opt){margin-top:.5rem;background:#ffd86b;color:#222;border:0;border-radius:6px;padding:.4rem .9rem;font-family:inherit;cursor:pointer}

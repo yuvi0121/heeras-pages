@@ -1,0 +1,18 @@
+/* Heera's small-screen tweaks for the Burton grip notebook.
+   Linked AFTER style.css, grips.css and quiz.css in index.html.
+   Only touches class names and ids I know exist in this project. */
+
+svg#hand { max-width: 100%; height: auto; }
+
+.quiz-opt, .quiz-box button, .grip-card button {
+  min-height: 44px; /* easy to tap with a paw */
+}
+
+@media (max-width: 480px) {
+  .grip-grid { grid-template-columns: 1fr; }
+  .quiz-box { padding: .6rem .6rem; }
+  .quiz-opt { font-size: 1rem; }
+  #keys { overflow-x: auto; }
+  input[type=range] { width: 100%; }
+  main { padding-left: .6rem; padding-right: .6rem; }
+}

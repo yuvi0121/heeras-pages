@@ -1,0 +1,5 @@
+label{display:block;margin:.6rem 0 .2rem}
+#grid{max-width:100%;height:auto;background:#0e1130;border:1px solid #3a4066;border-radius:8px;margin-top:.5rem}
+#grid rect.tile{fill:rgba(255,216,107,.18);stroke:#ffd86b;stroke-width:1}
+#grid rect.subject{fill:none;stroke:#7ad0ff;stroke-width:2;stroke-dasharray:4 3}
+input[type=range]{width:100%;max-width:340px}

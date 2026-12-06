@@ -1,0 +1,6 @@
+.grip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem}
+.grip-card{background:#141838;border:1px solid #3a4066;border-radius:10px;padding:.6rem .8rem}
+.grip-card h3{margin:.1rem 0 .4rem;font-size:1.05rem;color:#ffd86b}
+.grip-card p{margin:.3rem 0;font-size:.9rem}
+.grip-card button{margin-top:.4rem;background:#ffd86b;color:#222;border:0;border-radius:6px;padding:.4rem .8rem;font-family:inherit;cursor:pointer}
+.grip-card button:active{background:#e8bd4a}
