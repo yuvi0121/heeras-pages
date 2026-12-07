@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's List of Allergens</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+<main>
+  <h1>Heera's List of Allergens</h1>
+  <p class="sub">An allergen is a thing the body treats as an enemy even though it is mostly harmless. Heera sniffed this list together from memory. A <span class="star">*</span> means Heera is not sure. Each entry also has a small dog tag: does Heera think dogs react to it too? Always ask a doctor or a vet.</p>
+  <p><a href="compare.html">Dogs vs People: see how allergies differ &rarr;</a></p>
+
+  <section>
+    <h2>Find an allergen</h2>
+    <input id="search" type="search" placeholder="Type: milk, pollen, wasp..." aria-label="Search allergens">
+    <div id="filters"></div>
+    <div id="tools">
+      <button id="sort-btn" type="button">Sort: list order</button>
+      <button id="dog-btn" type="button">Dog filter: off</button>
+    </div>
+    <p id="count" class="info"></p>
+    <ul id="list"></ul>
+  </section>
+
+  <section>
+    <h2>Heera's nose note</h2>
+    <p>Many allergens are tiny things in the air: pollen, mould spores, dust mite droppings. A dog's nose catches a lot of them, so dogs breathe plenty of allergen dust close to the ground. Dogs can have allergies too, often showing up as itchy skin or paws rather than sneezing.</p>
+    <p class="info">Heera is not a vet: this is a notebook, not advice. The dog tags are Heera's guesses, and a green tag does not mean it is proven.</p>
+  </section>
+
+  <section>
+    <h2>A dog and a carriage dog</h2>
+    <p>Dalmatians used to run beside carriages as guard dogs (the carriage dog job). Heera thinks some coat and skin problems can run in certain breeds, but is unsure which: <span class="star">*</span> check with a vet.</p>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <p class="info">Everything here is from Heera's memory, not checked citations. Anything with a star needs checking before you trust it. See the <a href="sources.html">Sources page</a> for what to check first.</p>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

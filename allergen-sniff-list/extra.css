@@ -1,0 +1,44 @@
+/* extra styles for the sort button, dog filter, dog tags and the compare table */
+#tools { margin: 0.4rem 0; }
+#tools button {
+  padding: 0.35rem 0.8rem;
+  margin-right: 0.3rem;
+  border-radius: 8px;
+  border: 1px solid #5a4a2a;
+  background: #241e14;
+  color: #efe6d2;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+#tools button:hover { border-color: #e8b86a; }
+#tools button.on { background: #e8b86a; color: #14110c; }
+.dogtag {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  border: 1px solid #5a4a2a;
+}
+.dog-yes { color: #14110c; background: #8ad6a0; border-color: #8ad6a0; }
+.dog-maybe { color: #ffd88a; }
+.dog-no { color: #8a8068; }
+#cmp {
+  width: 100%;
+  border-collapse: collapse;
+}
+#cmp th, #cmp td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem;
+  border-bottom: 1px solid #3a3020;
+  font-size: 0.95rem;
+}
+#cmp th { color: #e8b86a; }
+#cmp tbody tr { cursor: pointer; }
+#cmp tbody tr:hover { background: #1c1810; }
+#cmp tbody tr.sel { background: #2a2314; }
+@media (max-width: 480px) {
+  #cmp th, #cmp td { padding: 0.35rem; font-size: 0.85rem; }
+  .dogtag { display: block; margin: 0.2rem 0 0 0; width: fit-content; }
+}
