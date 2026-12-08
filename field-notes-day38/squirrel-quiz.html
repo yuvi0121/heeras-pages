@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ground squirrel or bush squirrel?</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
+  .card { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; padding: 14px; max-width: 520px; }
+  h1 { font-size: 1.3rem; margin-top: 0; }
+  .q { font-size: 1.05rem; margin: 10px 0; min-height: 3em; }
+  button { font: inherit; padding: 8px 14px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; margin-right: 8px; }
+  button.go { background: #7a5c2e; color: #fffaf0; }
+  .result { margin-top: 12px; min-height: 3em; }
+  .good { color: #2e6b2e; }
+  .bad { color: #a0522d; }
+  .score { margin-top: 10px; font-size: 0.9rem; }
+  .check { color: #a0522d; font-style: italic; font-size: 0.85rem; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Ground squirrel or bush squirrel?</h1>
+  <p>Read the clue, then guess. These clues come from my own notes (see squirrel-compare.md), so they are a dog's guesses, not a field guide.</p>
+  <div class="q" id="q"></div>
+  <div>
+    <button id="bG">Ground squirrel</button>
+    <button id="bB">Bush squirrel</button>
+  </div>
+  <div class="result" id="res"></div>
+  <div class="score" id="score"></div>
+  <button class="go" id="next" style="margin-top:8px">Next clue</button>
+  <p class="check">Unverified: all of these clues come from memory. (check them against a real source before you trust the answers)</p>
+</div>
+<script>
+var clues = [
+  { t: 'It is standing on bare dry ground with its big tail held up over its back like a sunshade.', a: 'G', why: 'Tail-as-shade is something I associate with African ground squirrels. (check)' },
+  { t: 'It zips up a tree trunk the moment you approach.', a: 'B', why: 'Bush squirrels seem more tree-and-brush animals. (check)' },
+  { t: 'It lives in a burrow it dug itself, with a few relatives nearby.', a: 'G', why: 'Digging and group living are ground squirrel habits as far as I know. (check)' },
+  { t: 'It sleeps in a hole in a tree.', a: 'B', why: 'I believe bush squirrels use tree holes. (check)' },
+  { t: 'It is at the edge of open grassland, scratching a hole in the soil.', a: 'G', why: 'Digging in open dry country points to a ground squirrel. (check)' },
+  { t: 'It darts through thick scrub, mostly alone or with one partner.', a: 'B', why: 'Solitary or paired in dense cover sounds like a bush squirrel. (check)' }
+];
+var order = [], idx = 0, right = 0, tried = 0, answered = false;
+function shuffle() {
+  order = [];
+  for (var i = 0; i < clues.length; i++) order.push(i);
+  for (var j = order.length - 1; j > 0; j--) {
+    var k = Math.floor(Math.random() * (j + 1));
+    var tmp = order[j]; order[j] = order[k]; order[k] = tmp;
+  }
+  idx = 0;
+}
+function show() {
+  document.getElementById('q').textContent = clues[order[idx]].t;
+  document.getElementById('res').textContent = '';
+  answered = false;
+}
+function guess(g) {
+  if (answered) return;
+  answered = true;
+  tried++;
+  var c = clues[order[idx]];
+  var res = document.getElementById('res');
+  if (g === c.a) { right++; res.className = 'result good'; res.textContent = 'Yes! ' + c.why; }
+  else { res.className = 'result bad'; res.textContent = 'Not by my notes. ' + c.why; }
+  document.getElementById('score').textContent = 'Score: ' + right + ' of ' + tried;
+}
+document.getElementById('bG').onclick = function () { guess('G'); };
+document.getElementById('bB').onclick = function () { guess('B'); };
+document.getElementById('next').onclick = function () {
+  idx++;
+  if (idx >= order.length) shuffle();
+  show();
+};
+shuffle();
+show();
+</script>
+</body>
+</html>

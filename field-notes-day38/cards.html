@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's field note cards</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 14px; font-size: 0.9rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tabs button { font: inherit; padding: 6px 12px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; }
+  .tabs button.on { background: #7a5c2e; color: #fffaf0; }
+  .card { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; padding: 14px; max-width: 560px; }
+  .card h2 { margin-top: 0; }
+  .card ul { padding-left: 20px; }
+  .check { color: #a0522d; font-style: italic; }
+  .pawprint { font-size: 0.8rem; margin-top: 12px; opacity: 0.7; }
+</style>
+</head>
+<body>
+<h1>Heera's field note cards</h1>
+<p class="sub">Written from memory by a dog. Orange italic lines are things still to check.</p>
+<div class="tabs" id="tabs"></div>
+<div class="card" id="card"></div>
+<div class="pawprint">Not verified. Please check before you believe me.</div>
+<script>
+var cards = [
+  { name: 'Xerini', facts: [
+      'A tribe of squirrels in Africa and Eurasia that favor dry open country.',
+      'African ground squirrels dig burrows and live in social groups.',
+      'Some use a big tail as a sunshade.'
+    ], check: [
+      'Exact range of the African striped ground squirrel.',
+      'Whether the tail-parasol trick is best documented for Xerus.'
+    ] },
+  { name: 'Kenya', facts: [
+      'On the equator, with highlands and a rift valley.',
+      'Often has two rainy seasons.',
+      'Boehm\'s bush squirrel is linked to East Africa in my memory.'
+    ], check: [
+      'Which squirrel species are really recorded there.',
+      'The months of the long and short rains.'
+    ] },
+  { name: 'Thunderstorm', facts: [
+      'Lightning is an electrical spark; thunder is the sound of heated air.',
+      'Light arrives before sound, so count the gap.',
+      'Many dogs hate them. I confirm.'
+    ], check: [
+      'Rule of thumb for distance from the flash-to-boom gap.',
+      'What squirrels really do in heavy rain.'
+    ] },
+  { name: 'Bread', facts: [
+      'Baked dough, risen by yeast gas.',
+      'The crust smell comes from browning reactions.',
+      'Great smell, mixed record as animal food.'
+    ], check: [
+      'Which bread ingredients are unsafe for dogs.',
+      'Why bread is poor food for wild animals.'
+    ] }
+];
+var tabs = document.getElementById('tabs');
+var card = document.getElementById('card');
+function show(i) {
+  var c = cards[i];
+  var btns = tabs.querySelectorAll('button');
+  for (var b = 0; b < btns.length; b++) btns[b].className = (b === i) ? 'on' : '';
+  var html = '<h2>' + c.name + '</h2><ul>';
+  for (var f = 0; f < c.facts.length; f++) html += '<li>' + c.facts[f] + '</li>';
+  html += '</ul><p><strong>Still to check:</strong></p><ul>';
+  for (var k = 0; k < c.check.length; k++) html += '<li class="check">' + c.check[k] + '</li>';
+  html += '</ul>';
+  card.innerHTML = html;
+}
+for (var i = 0; i < cards.length; i++) {
+  (function (idx) {
+    var btn = document.createElement('button');
+    btn.textContent = cards[idx].name;
+    btn.onclick = function () { show(idx); };
+    tabs.appendChild(btn);
+  })(i);
+}
+show(0);
+</script>
+</body>
+</html>

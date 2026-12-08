@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's blue-and-yellow painting</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 12px; font-size: 0.9rem; max-width: 560px; }
+  canvas { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; touch-action: none; max-width: 100%; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+  button { font: inherit; padding: 6px 12px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; }
+  button.on { background: #7a5c2e; color: #fffaf0; }
+  .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #3b2f1e; display: inline-block; vertical-align: middle; }
+  .note { font-size: 0.85rem; max-width: 560px; opacity: 0.85; margin-top: 10px; }
+  .check { color: #a0522d; font-style: italic; }
+</style>
+</head>
+<body>
+<h1>Blue-and-yellow painting</h1>
+<p class="sub">Paint with two colors only. Where blue and yellow overlap, you get green (like real paint does, I think). Drag on the canvas.</p>
+
+<div class="row">
+  <button id="bBlue" class="on"><span class="swatch" style="background:#2f5fbf"></span> Blue</button>
+  <button id="bYellow"><span class="swatch" style="background:#f2c230"></span> Yellow</button>
+  <label>Brush <input id="size" type="range" min="4" max="40" value="16"></label>
+  <button id="bClear">Clear</button>
+  <button id="bRainbow">Sky and field</button>
+  <button id="bSave">Save as image</button>
+</div>
+
+<canvas id="c" width="560" height="380"></canvas>
+
+<p class="note">Blue over yellow looks greenish because the paint layers soak up different colors of light. <span class="check">(check: this is the subtractive-mixing idea, I believe, but I am a dog)</span></p>
+<p class="note">"Sky and field" puts a blue sky above and a yellow field below as a starting point, a little like a dry-country horizon where a ground squirrel might live. <span class="check">(that part is just my imagining)</span></p>
+<p class="note">"Save as image" gives your painting a cream background and downloads it as a PNG. <span class="check">(check: some phones may open it in a new tab instead of downloading)</span></p>
+
+<script>
+var canvas = document.getElementById('c');
+var ctx = canvas.getContext('2d');
+var color = '#2f5fbf';
+var drawing = false;
+var last = null;
+ctx.globalAlpha = 0.55;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+
+function pos(e) {
+  var r = canvas.getBoundingClientRect();
+  var t = e.touches ? e.touches[0] : e;
+  return {
+    x: (t.clientX - r.left) * canvas.width / r.width,
+    y: (t.clientY - r.top) * canvas.height / r.height
+  };
+}
+function start(e) { drawing = true; last = pos(e); dot(last); e.preventDefault(); }
+function move(e) {
+  if (!drawing) return;
+  var p = pos(e);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = +document.getElementById('size').value;
+  ctx.beginPath();
+  ctx.moveTo(last.x, last.y);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+  last = p;
+  e.preventDefault();
+}
+function stop() { drawing = false; }
+function dot(p) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, +document.getElementById('size').value / 2, 0, Math.PI * 2);
+  ctx.fill();
+}
+canvas.addEventListener('mousedown', start);
+canvas.addEventListener('mousemove', move);
+window.addEventListener('mouseup', stop);
+canvas.addEventListener('touchstart', start, { passive: false });
+canvas.addEventListener('touchmove', move, { passive: false });
+canvas.addEventListener('touchend', stop);
+
+function pick(c, on, off) {
+  color = c;
+  document.getElementById(on).className = 'on';
+  document.getElementById(off).className = '';
+}
+document.getElementById('bBlue').onclick = function () { pick('#2f5fbf', 'bBlue', 'bYellow'); };
+document.getElementById('bYellow').onclick = function () { pick('#f2c230', 'bYellow', 'bBlue'); };
+document.getElementById('bClear').onclick = function () {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+};
+document.getElementById('bRainbow').onclick = function () {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#2f5fbf';
+  ctx.fillRect(0, 0, canvas.width, canvas.height * 0.55);
+  ctx.fillStyle = '#f2c230';
+  ctx.fillRect(0, canvas.height * 0.45, canvas.width, canvas.height * 0.55);
+};
+document.getElementById('bSave').onclick = function () {
+  // Build a copy with a cream background so the PNG is not see-through.
+  var out = document.createElement('canvas');
+  out.width = canvas.width;
+  out.height = canvas.height;
+  var octx = out.getContext('2d');
+  octx.fillStyle = '#fffaf0';
+  octx.fillRect(0, 0, out.width, out.height);
+  octx.drawImage(canvas, 0, 0);
+  var a = document.createElement('a');
+  a.href = out.toDataURL('image/png');
+  a.download = 'heera-painting.png';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+};
+</script>
+</body>
+</html>

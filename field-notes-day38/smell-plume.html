@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's smell plume</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 12px; font-size: 0.9rem; max-width: 560px; }
+  canvas { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; max-width: 100%; display: block; touch-action: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; align-items: center; }
+  button { font: inherit; padding: 6px 12px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; }
+  button.on { background: #7a5c2e; color: #fffaf0; }
+  .note { font-size: 0.85rem; max-width: 560px; opacity: 0.85; margin-top: 10px; }
+  .check { color: #a0522d; font-style: italic; }
+  #readout { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Smell plume toy</h1>
+<p class="sub">A warm loaf (the brown block) puffs out smell dots. They drift with the draft and wiggle at random. Drag the nose (the dark circle) around and see how much smell reaches it.</p>
+
+<div class="row">
+  <label>Draft <input id="wind" type="range" min="-3" max="3" step="0.5" value="1"></label>
+  <label>Warmth <input id="warm" type="range" min="1" max="10" value="5"></label>
+  <button id="bPause">Pause</button>
+  <button id="bClear">Clear smell</button>
+  <span id="readout">Nose smells: 0</span>
+</div>
+
+<canvas id="c" width="560" height="320"></canvas>
+
+<p class="note">Positive draft blows right, negative blows left, zero is still air. With still air the smell mostly just spreads out slowly in a puffy cloud. <span class="check">(check: real indoor air is rarely perfectly still)</span></p>
+<p class="note">More warmth means more dots released each moment, which is my toy version of warm bread giving off more smell. <span class="check">(check: the real link between temperature and how fast molecules escape)</span></p>
+<p class="note">The reading counts dots near the nose right now. Dots that wander off the edge disappear. This is a cartoon, not a real air-flow simulation.</p>
+
+<script>
+var canvas = document.getElementById('c');
+var ctx = canvas.getContext('2d');
+var W = canvas.width, H = canvas.height;
+var loaf = { x: 70, y: H / 2 - 20, w: 60, h: 40 };
+var nose = { x: 440, y: H / 2, r: 14 };
+var dots = [];
+var paused = false;
+var dragging = false;
+
+function pos(e) {
+  var r = canvas.getBoundingClientRect();
+  var t = e.touches ? e.touches[0] : e;
+  return { x: (t.clientX - r.left) * W / r.width, y: (t.clientY - r.top) * H / r.height };
+}
+function down(e) {
+  var p = pos(e);
+  var dx = p.x - nose.x, dy = p.y - nose.y;
+  if (dx * dx + dy * dy < 40 * 40) { dragging = true; e.preventDefault(); }
+}
+function move(e) {
+  if (!dragging) return;
+  var p = pos(e);
+  nose.x = Math.max(nose.r, Math.min(W - nose.r, p.x));
+  nose.y = Math.max(nose.r, Math.min(H - nose.r, p.y));
+  e.preventDefault();
+}
+function up() { dragging = false; }
+canvas.addEventListener('mousedown', down);
+canvas.addEventListener('mousemove', move);
+window.addEventListener('mouseup', up);
+canvas.addEventListener('touchstart', down, { passive: false });
+canvas.addEventListener('touchmove', move, { passive: false });
+canvas.addEventListener('touchend', up);
+
+document.getElementById('bPause').onclick = function () {
+  paused = !paused;
+  this.textContent = paused ? 'Resume' : 'Pause';
+  this.className = paused ? 'on' : '';
+};
+document.getElementById('bClear').onclick = function () { dots = []; };
+
+function step() {
+  var wind = +document.getElementById('wind').value;
+  var warm = +document.getElementById('warm').value;
+  // release new dots from the loaf
+  var n = Math.floor(warm / 3) + (Math.random() < (warm % 3) / 3 ? 1 : 0);
+  for (var i = 0; i < n; i++) {
+    dots.push({
+      x: loaf.x + Math.random() * loaf.w,
+      y: loaf.y + Math.random() * loaf.h * 0.5,
+      life: 600 + Math.random() * 300
+    });
+  }
+  // move dots: draft plus random wiggle plus slight rise (warm air)
+  for (var j = dots.length - 1; j >= 0; j--) {
+    var d = dots[j];
+    d.x += wind * 0.6 + (Math.random() - 0.5) * 2.2;
+    d.y += (Math.random() - 0.5) * 2.2 - 0.15;
+    d.life--;
+    if (d.life <= 0 || d.x < 0 || d.x > W || d.y < 0 || d.y > H) dots.splice(j, 1);
+  }
+  if (dots.length > 1500) dots.splice(0, dots.length - 1500);
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fffaf0';
+  ctx.fillRect(0, 0, W, H);
+  // loaf
+  ctx.fillStyle = '#b5782f';
+  ctx.fillRect(loaf.x, loaf.y, loaf.w, loaf.h);
+  ctx.fillStyle = '#d99a4a';
+  ctx.fillRect(loaf.x, loaf.y, loaf.w, 10);
+  // dots
+  ctx.fillStyle = 'rgba(160, 82, 45, 0.35)';
+  for (var i = 0; i < dots.length; i++) {
+    ctx.beginPath();
+    ctx.arc(dots[i].x, dots[i].y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // nose
+  ctx.fillStyle = '#2a2018';
+  ctx.beginPath();
+  ctx.arc(nose.x, nose.y, nose.r, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#7a5c2e';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(nose.x, nose.y, 45, 0, Math.PI * 2);
+  ctx.stroke();
+  // count dots in sniff range
+  var count = 0;
+  for (var k = 0; k < dots.length; k++) {
+    var dx = dots[k].x - nose.x, dy = dots[k].y - nose.y;
+    if (dx * dx + dy * dy < 45 * 45) count++;
+  }
+  document.getElementById('readout').textContent = 'Nose smells: ' + count;
+}
+
+function loop() {
+  if (!paused) step();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

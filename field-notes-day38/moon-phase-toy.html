@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's moon phase toy</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 12px; font-size: 0.9rem; max-width: 600px; }
+  canvas { background: #1b2238; border: 2px solid #7a5c2e; border-radius: 10px; max-width: 100%; display: block; touch-action: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+  button { font: inherit; padding: 6px 12px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; }
+  button.on { background: #7a5c2e; color: #fffaf0; }
+  .note { font-size: 0.85rem; max-width: 600px; opacity: 0.9; margin-top: 10px; }
+  .check { color: #a0522d; font-style: italic; }
+  #name { font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Moon phase toy</h1>
+<p class="sub">The Sun is far off to the left, lighting everything from the side. Drag the Moon around the Earth (or use the slider) and watch the little Moon on the right: that is what you would see looking up from Earth.</p>
+
+<div class="row">
+  <label>Moon position <input id="angle" type="range" min="0" max="359" value="0" style="width:220px"></label>
+  <button id="bPlay">Orbit slowly</button>
+  <button id="bDot" class="on">Show far-side dot</button>
+  <span id="name"></span>
+</div>
+
+<canvas id="c" width="600" height="320"></canvas>
+
+<p class="note">What to notice: half of the Moon is always lit. As it goes around, we see more or less of that lit half. New moon is when the Moon is between us and the Sun, so the lit side faces away. <span class="check">(check: how many days one full cycle takes. I think about 29.5, but I am not sure.)</span></p>
+<p class="note">The little dot on the Moon always sits on the side facing Earth in the toy, to show the near side stays pointed at us. Turn the dot off to just see the shape. <span class="check">(check: the dot is my own marker, not a real mountain.)</span></p>
+<p class="note">The Earth and Moon are not drawn to scale. The Moon is much smaller and much farther away than this. <span class="check">(check: real distance between them.)</span></p>
+
+<script>
+var canvas = document.getElementById('c');
+var ctx = canvas.getContext('2d');
+var slider = document.getElementById('angle');
+var nameEl = document.getElementById('name');
+var playing = false;
+var showDot = true;
+var dragging = false;
+
+// Layout
+var ex = 260, ey = 160;   // Earth centre
+var orbitR = 110;          // moon orbit radius
+var mr = 20;               // moon radius in main view
+var er = 30;               // earth radius
+var vx = 520, vy = 160, vr = 50; // view-from-Earth circle
+
+// angle = 0 means Moon on the Sun side (between Earth and Sun): new moon.
+// Sun is to the left, so angle 0 puts the Moon to the left of Earth.
+function moonPos(a) {
+  var rad = a * Math.PI / 180;
+  return { x: ex - orbitR * Math.cos(rad), y: ey - orbitR * Math.sin(rad) };
+}
+
+function phaseName(a) {
+  // a in 0..359, 0 = new
+  if (a < 12 || a >= 348) return 'New moon';
+  if (a < 78) return 'Waxing crescent';
+  if (a < 102) return 'First quarter';
+  if (a < 168) return 'Waxing gibbous';
+  if (a < 192) return 'Full moon';
+  if (a < 258) return 'Waning gibbous';
+  if (a < 282) return 'Last quarter';
+  return 'Waning crescent';
+}
+
+function drawSunRays() {
+  ctx.strokeStyle = 'rgba(255, 220, 90, 0.45)';
+  ctx.lineWidth = 2;
+  for (var y = 30; y < 300; y += 30) {
+    ctx.beginPath();
+    ctx.moveTo(4, y);
+    ctx.lineTo(70, y);
+    ctx.stroke();
+    // little arrowhead
+    ctx.beginPath();
+    ctx.moveTo(70, y);
+    ctx.lineTo(62, y - 4);
+    ctx.lineTo(62, y + 4);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255, 220, 90, 0.45)';
+    ctx.fill();
+  }
+  ctx.fillStyle = '#f2c230';
+  ctx.font = '13px Georgia';
+  ctx.fillText('Sunlight', 6, 16);
+}
+
+function drawEarth() {
+  ctx.beginPath();
+  ctx.arc(ex, ey, er, 0, Math.PI * 2);
+  ctx.fillStyle = '#2f5fbf';
+  ctx.fill();
+  // lit half faces the sun (left)
+  ctx.beginPath();
+  ctx.arc(ex, ey, er, Math.PI / 2, Math.PI * 1.5);
+  ctx.fillStyle = '#5b8be0';
+  ctx.fill();
+  ctx.fillStyle = '#fffaf0';
+  ctx.font = '12px Georgia';
+  ctx.fillText('Earth', ex - 17, ey + er + 14);
+}
+
+function drawMoonMain(a) {
+  var p = moonPos(a);
+  // orbit ring
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(ex, ey, orbitR, 0, Math.PI * 2);
+  ctx.stroke();
+  // dark moon body
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, mr, 0, Math.PI * 2);
+  ctx.fillStyle = '#3a3f55';
+  ctx.fill();
+  // lit half: the half facing the Sun (left side, since rays go right)
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, mr, Math.PI / 2, Math.PI * 1.5);
+  ctx.fillStyle = '#ece6d0';
+  ctx.fill();
+  // far-side marker dot: sits on the side facing Earth
+  if (showDot) {
+    var dx = ex - p.x, dy = ey - p.y;
+    var d = Math.sqrt(dx * dx + dy * dy);
+    ctx.beginPath();
+    ctx.arc(p.x + dx / d * (mr - 5), p.y + dy / d * (mr - 5), 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#c0392b';
+    ctx.fill();
+  }
+  return p;
+}
+
+function drawView(a) {
+  // Phase seen from Earth. Illuminated fraction by terminator ellipse.
+  var rad = a * Math.PI / 180;
+  // k goes 1 (new) -> -1 (full) -> 1; cos(rad) gives 1 at new, -1 at full
+  var k = Math.cos(rad);
+  var waxing = a < 180;
+  ctx.save();
+  ctx.translate(vx, vy);
+  // dark disc
+  ctx.beginPath();
+  ctx.arc(0, 0, vr, 0, Math.PI * 2);
+  ctx.fillStyle = '#3a3f55';
+  ctx.fill();
+  // lit region: right side if waxing (northern hemisphere view), left if waning
+  ctx.fillStyle = '#ece6d0';
+  ctx.beginPath();
+  var sideSign = waxing ? 1 : -1;
+  // outer limb half circle on the lit side
+  ctx.arc(0, 0, vr, -Math.PI / 2, Math.PI / 2, !waxing);
+  // terminator: half ellipse back up
+  ctx.ellipse(0, 0, Math.abs(k) * vr, vr, 0, Math.PI / 2, -Math.PI / 2, (k > 0) === waxing ? false : true);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = '#ece6d0';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(vx, vy, vr, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = '#fffaf0';
+  ctx.font = '12px Georgia';
+  ctx.fillText('Seen from Earth', vx - 48, vy + vr + 18);
+}
+
+function draw() {
+  var a = +slider.value;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawSunRays();
+  drawEarth();
+  drawMoonMain(a);
+  drawView(a);
+  nameEl.textContent = phaseName(a);
+}
+
+slider.oninput = draw;
+
+document.getElementById('bPlay').onclick = function () {
+  playing = !playing;
+  this.textContent = playing ? 'Stop orbit' : 'Orbit slowly';
+  this.className = playing ? 'on' : '';
+};
+document.getElementById('bDot').onclick = function () {
+  showDot = !showDot;
+  this.className = showDot ? 'on' : '';
+  draw();
+};
+
+function canvasPos(e) {
+  var r = canvas.getBoundingClientRect();
+  var t = e.touches ? e.touches[0] : e;
+  return {
+    x: (t.clientX - r.left) * canvas.width / r.width,
+    y: (t.clientY - r.top) * canvas.height / r.height
+  };
+}
+function dragTo(e) {
+  var p = canvasPos(e);
+  var dx = ex - p.x, dy = ey - p.y;
+  var deg = Math.atan2(dy, dx) * 180 / Math.PI;
+  if (deg < 0) deg += 360;
+  slider.value = Math.round(deg) % 360;
+  draw();
+}
+canvas.addEventListener('mousedown', function (e) { dragging = true; dragTo(e); });
+canvas.addEventListener('mousemove', function (e) { if (dragging) dragTo(e); });
+window.addEventListener('mouseup', function () { dragging = false; });
+canvas.addEventListener('touchstart', function (e) { dragging = true; dragTo(e); e.preventDefault(); }, { passive: false });
+canvas.addEventListener('touchmove', function (e) { if (dragging) { dragTo(e); e.preventDefault(); } }, { passive: false });
+canvas.addEventListener('touchend', function () { dragging = false; });
+
+setInterval(function () {
+  if (playing && !dragging) {
+    slider.value = (+slider.value + 1) % 360;
+    draw();
+  }
+}, 60);
+
+draw();
+</script>
+</body>
+</html>

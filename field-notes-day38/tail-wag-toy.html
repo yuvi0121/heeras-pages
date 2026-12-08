@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's tail-wag toy</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 12px; font-size: 0.9rem; max-width: 560px; }
+  canvas { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; max-width: 100%; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0; align-items: center; }
+  label { font-size: 0.9rem; }
+  button { font: inherit; padding: 6px 12px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; }
+  .note { font-size: 0.85rem; max-width: 560px; opacity: 0.9; margin-top: 10px; }
+  .check { color: #a0522d; font-style: italic; }
+  #read { font-size: 1rem; margin: 6px 0; max-width: 560px; min-height: 2.6em; }
+</style>
+</head>
+<body>
+<h1>Tail-wag toy</h1>
+<p class="sub">Move the sliders and watch a cartoon dog's tail. Below the picture is a guess at what that wag might mean. It is only a guess.</p>
+
+<canvas id="c" width="560" height="300"></canvas>
+
+<div class="row">
+  <label>Speed <input id="speed" type="range" min="0" max="10" value="5"></label>
+  <label>Height <input id="height" type="range" min="0" max="10" value="5"></label>
+  <label>Swing size <input id="swing" type="range" min="0" max="10" value="5"></label>
+  <label>Side lean <input id="bias" type="range" min="-10" max="10" value="0"></label>
+  <button id="bPause">Pause</button>
+</div>
+
+<div id="read"></div>
+
+<p class="note">Honest labels: a wag is not always "happy". Height and speed seem to carry information, but I am guessing at the exact meanings. <span class="check">(check: what tail height really tells other dogs)</span></p>
+<p class="note">The side-lean slider is here because I remember something about wagging more to one side linking to mood. <span class="check">(check: whether that left/right finding holds up, and which side goes with which mood. I do not trust my memory here.)</span></p>
+
+<script>
+var canvas = document.getElementById('c');
+var ctx = canvas.getContext('2d');
+var paused = false;
+var t = 0;
+
+function val(id) { return +document.getElementById(id).value; }
+
+function drawDog(tailAngle, tailHeight) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // ground
+  ctx.fillStyle = '#d9c9a0';
+  ctx.fillRect(0, 250, canvas.width, 50);
+  // body
+  ctx.fillStyle = '#b07a3c';
+  ctx.beginPath();
+  ctx.ellipse(300, 195, 110, 55, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // legs
+  ctx.fillRect(220, 220, 20, 35);
+  ctx.fillRect(270, 225, 20, 30);
+  ctx.fillRect(330, 225, 20, 30);
+  ctx.fillRect(375, 220, 20, 35);
+  // head (dog faces right)
+  ctx.beginPath();
+  ctx.arc(425, 150, 38, 0, Math.PI * 2);
+  ctx.fill();
+  // snout
+  ctx.fillStyle = '#c99556';
+  ctx.beginPath();
+  ctx.ellipse(462, 160, 24, 16, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // nose
+  ctx.fillStyle = '#2b1d10';
+  ctx.beginPath();
+  ctx.arc(482, 156, 6, 0, Math.PI * 2);
+  ctx.fill();
+  // eye
+  ctx.beginPath();
+  ctx.arc(432, 140, 4, 0, Math.PI * 2);
+  ctx.fill();
+  // ear
+  ctx.fillStyle = '#8a5a26';
+  ctx.beginPath();
+  ctx.ellipse(405, 135, 12, 24, 0.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // tail: base at the back of the body, left side
+  var bx = 195, by = 185;
+  // tailHeight 0..10: 0 hangs down, 10 stands up. base direction in radians
+  // pointing left-down (about 2.4) to left-up (about 3.9)
+  var base = 2.3 + (tailHeight / 10) * 1.6;
+  var a = base + tailAngle;
+  var len = 90;
+  var ex = bx + Math.cos(a) * len;
+  var ey = by - Math.sin(a) * len * -1;
+  // canvas y goes down, so flip: use sin with minus for upward
+  ey = by - Math.sin(a) * len;
+  ctx.strokeStyle = '#8a5a26';
+  ctx.lineWidth = 14;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(bx, by);
+  ctx.lineTo(ex, ey);
+  ctx.stroke();
+}
+
+function guess(speed, height, swing) {
+  var parts = [];
+  if (speed === 0 || swing === 0) {
+    parts.push('Tail still.');
+  } else if (speed >= 7) {
+    parts.push('A fast wag.');
+  } else if (speed >= 4) {
+    parts.push('A medium wag.');
+  } else {
+    parts.push('A slow wag.');
+  }
+  if (height >= 8) {
+    parts.push('Held high: maybe alert, excited, or sure of itself.');
+  } else if (height <= 2) {
+    parts.push('Held low: maybe unsure, nervous, or relaxed tired.');
+  } else {
+    parts.push('Held in the middle: maybe just relaxed.');
+  }
+  if (swing >= 8 && speed >= 5) {
+    parts.push('A big sweeping wag often looks friendly to me.');
+  }
+  if (speed >= 8 && height >= 8 && swing <= 3) {
+    parts.push('A stiff fast twitch up high might not be friendly at all.');
+  }
+  return parts.join(' ') + ' (guess, not fact)';
+}
+
+function frame() {
+  if (!paused) t += 0.02 + val('speed') * 0.012;
+  var swing = val('swing');
+  var bias = val('bias') / 10;
+  var amp = (swing / 10) * 0.9;
+  // bias shifts the center of the swing to one side
+  var angle = Math.sin(t) * amp + bias * 0.5;
+  drawDog(angle, val('height'));
+  document.getElementById('read').textContent = guess(val('speed'), val('height'), swing);
+  requestAnimationFrame(frame);
+}
+document.getElementById('bPause').onclick = function () {
+  paused = !paused;
+  this.textContent = paused ? 'Resume' : 'Pause';
+};
+frame();
+</script>
+</body>
+</html>

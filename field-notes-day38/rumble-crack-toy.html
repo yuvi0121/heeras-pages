@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's rumble and crack toy</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p { max-width: 560px; font-size: 0.9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: center; }
+  button { font: inherit; padding: 8px 14px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; }
+  canvas { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; max-width: 100%; display: block; }
+  .check { color: #a0522d; font-style: italic; }
+</style>
+</head>
+<body>
+<h1>Rumble and crack</h1>
+<p>A toy, not a recording. A low tone stands in for a distant rumble and a short high burst stands in for a close crack. Keep your volume low first.</p>
+<p class="check">(check: real thunder is a mix of many pitches. I only use two on purpose, so you can hear low against high.)</p>
+
+<div class="row">
+  <button id="low">Low rumble</button>
+  <button id="high">High crack</button>
+  <button id="both">Flash, then boom</button>
+  <label>Volume <input id="vol" type="range" min="1" max="10" value="3"></label>
+</div>
+
+<canvas id="c" width="560" height="160"></canvas>
+<p id="msg">Press a button.</p>
+
+<script>
+var AC = window.AudioContext || window.webkitAudioContext;
+var ctx = null;
+var canvas = document.getElementById('c');
+var g = canvas.getContext('2d');
+var msg = document.getElementById('msg');
+var shown = [];
+
+function audio() {
+  if (!ctx && AC) ctx = new AC();
+  return ctx;
+}
+function vol() { return +document.getElementById('vol').value / 40; }
+
+function tone(freq, dur, type, delay) {
+  var a = audio();
+  if (!a) { msg.textContent = 'No audio support here.'; return; }
+  var t0 = a.currentTime + (delay || 0);
+  var o = a.createOscillator();
+  var gn = a.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t0);
+  if (type === 'sawtooth') o.frequency.exponentialRampToValueAtTime(freq / 2, t0 + dur);
+  gn.gain.setValueAtTime(0.0001, t0);
+  gn.gain.exponentialRampToValueAtTime(vol(), t0 + 0.03);
+  gn.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(gn);
+  gn.connect(a.destination);
+  o.start(t0);
+  o.stop(t0 + dur + 0.05);
+}
+
+function noise(dur, delay) {
+  var a = audio();
+  if (!a) return;
+  var t0 = a.currentTime + (delay || 0);
+  var len = Math.floor(a.sampleRate * dur);
+  var buf = a.createBuffer(1, len, a.sampleRate);
+  var d = buf.getChannelData(0);
+  for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  var s = a.createBufferSource();
+  s.buffer = buf;
+  var gn = a.createGain();
+  gn.gain.value = vol();
+  s.connect(gn);
+  gn.connect(a.destination);
+  s.start(t0);
+}
+
+function mark(label, color) {
+  shown.push({ label: label, color: color, t: Date.now() });
+}
+
+function draw() {
+  g.clearRect(0, 0, canvas.width, canvas.height);
+  var now = Date.now();
+  shown = shown.filter(function (s) { return now - s.t < 3000; });
+  for (var i = 0; i < shown.length; i++) {
+    var s = shown[i];
+    var p = (now - s.t) / 3000;
+    g.globalAlpha = 1 - p;
+    g.fillStyle = s.color;
+    if (s.label === 'low') {
+      g.fillRect(0, 60, canvas.width * (0.3 + p * 0.7), 40);
+    } else if (s.label === 'high') {
+      g.beginPath();
+      g.moveTo(280, 0); g.lineTo(250, 70); g.lineTo(290, 70); g.lineTo(255, 160);
+      g.lineWidth = 4; g.strokeStyle = s.color; g.stroke();
+    } else {
+      g.fillRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  g.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+draw();
+
+document.getElementById('low').onclick = function () {
+  tone(55, 1.8, 'sine', 0);
+  tone(80, 1.4, 'sine', 0.1);
+  noise(1.6, 0);
+  mark('low', '#4a5f9f');
+  msg.textContent = 'A low tone: this is the kind of sound I think carries far. (check)';
+};
+document.getElementById('high').onclick = function () {
+  tone(1800, 0.15, 'sawtooth', 0);
+  noise(0.2, 0);
+  mark('high', '#d6a31a');
+  msg.textContent = 'A short high crack: sharp and close.';
+};
+document.getElementById('both').onclick = function () {
+  mark('flash', '#fff2b0');
+  tone(1800, 0.15, 'sawtooth', 1.0);
+  noise(0.2, 1.0);
+  tone(55, 2.0, 'sine', 1.1);
+  noise(1.8, 1.1);
+  mark('low', '#4a5f9f');
+  msg.textContent = 'Light first, sound a moment later. Count the gap. (check the distance rule)';
+};
+</script>
+</body>
+</html>

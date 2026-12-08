@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's plume with a wall and a sniff button</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 12px; font-size: 0.9rem; max-width: 600px; }
+  canvas { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; touch-action: none; max-width: 100%; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; }
+  button.on { background: #7a5c2e; color: #fffaf0; }
+  .readout { font-size: 1rem; margin: 6px 0; }
+  .note { font-size: 0.85rem; max-width: 600px; opacity: 0.85; margin-top: 10px; }
+  .check { color: #a0522d; font-style: italic; }
+</style>
+</head>
+<body>
+<h1>Plume with a wall and a sniff button</h1>
+<p class="sub">Two loaves give off smell dots. A wall in the middle blocks them. Drag the nose around, then press Sniff to pull in dots from further away. This is a toy, not real air physics.</p>
+
+<div class="row">
+  <label>Draft <input id="draft" type="range" min="-10" max="10" value="3"></label>
+  <label>Warmth <input id="warm" type="range" min="1" max="10" value="5"></label>
+  <button id="bWall" class="on">Wall: on</button>
+  <button id="bSniff">Sniff!</button>
+  <button id="bReset">Reset dots</button>
+</div>
+<div class="readout">Dots near my nose: <strong id="count">0</strong> &nbsp; Best so far: <strong id="best">0</strong></div>
+
+<canvas id="c" width="600" height="360"></canvas>
+
+<p class="note">Tips: put the nose just downwind of a loaf, then behind the wall, and compare the count. A sniff reaches further for a moment and nudges nearby dots toward the nose. <span class="check">(check: a real sniff is many quick inhales, not one big pull. This button is a cartoon of that.)</span></p>
+<p class="note">Warmth makes more dots appear, because I believe warm food gives off more smell molecules. <span class="check">(check)</span></p>
+
+<script>
+var canvas = document.getElementById('c');
+var ctx = canvas.getContext('2d');
+var W = canvas.width, H = canvas.height;
+var loaves = [ { x: 70, y: 110 }, { x: 70, y: 260 } ];
+var wall = { x: 300, y: 80, w: 14, h: 200, on: true };
+var nose = { x: 480, y: 180, r: 34 };
+var dots = [];
+var sniffing = 0;
+var best = 0;
+var dragging = false;
+
+function rand(a, b) { return a + Math.random() * (b - a); }
+
+function inWall(x, y) {
+  return wall.on && x > wall.x && x < wall.x + wall.w && y > wall.y && y < wall.y + wall.h;
+}
+
+function spawn() {
+  var warm = +document.getElementById('warm').value;
+  var n = Math.random() < warm / 10 ? 2 : 1;
+  for (var i = 0; i < n; i++) {
+    var l = loaves[Math.floor(Math.random() * loaves.length)];
+    dots.push({ x: l.x + rand(-8, 8), y: l.y + rand(-8, 8), vx: rand(0.2, 0.8), vy: rand(-0.3, 0.3), life: 600 });
+  }
+  if (dots.length > 900) dots.splice(0, dots.length - 900);
+}
+
+function step() {
+  var draft = +document.getElementById('draft').value / 10;
+  for (var i = dots.length - 1; i >= 0; i--) {
+    var d = dots[i];
+    var nx = d.x + d.vx + draft * 0.8;
+    var ny = d.y + d.vy + rand(-0.6, 0.6);
+    if (sniffing > 0) {
+      var dx = nose.x - d.x, dy = nose.y - d.y;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 140 && dist > 1) {
+        nx += dx / dist * 1.6;
+        ny += dy / dist * 1.6;
+      }
+    }
+    if (inWall(nx, ny)) {
+      // bounce back and slide up or down a little
+      d.vx = -Math.abs(d.vx) * 0.5;
+      d.vy += rand(-1, 1);
+      nx = d.x; ny = d.y + d.vy;
+    }
+    if (ny < 0 || ny > H) d.vy = -d.vy;
+    d.x = nx; d.y = Math.max(0, Math.min(H, ny));
+    d.life--;
+    if (d.life <= 0 || d.x > W + 10 || d.x < -10) dots.splice(i, 1);
+  }
+  if (sniffing > 0) sniffing--;
+}
+
+function countNear() {
+  var r = nose.r + (sniffing > 0 ? 18 : 0);
+  var c = 0;
+  for (var i = 0; i < dots.length; i++) {
+    var dx = dots[i].x - nose.x, dy = dots[i].y - nose.y;
+    if (dx * dx + dy * dy < r * r) c++;
+  }
+  return c;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  // loaves
+  for (var l = 0; l < loaves.length; l++) {
+    ctx.fillStyle = '#c98a3b';
+    ctx.beginPath();
+    ctx.ellipse(loaves[l].x, loaves[l].y, 24, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#7a5c2e';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+  // wall
+  if (wall.on) {
+    ctx.fillStyle = '#8a8478';
+    ctx.fillRect(wall.x, wall.y, wall.w, wall.h);
+  }
+  // dots
+  ctx.fillStyle = 'rgba(160,82,45,0.55)';
+  for (var i = 0; i < dots.length; i++) {
+    ctx.fillRect(dots[i].x, dots[i].y, 3, 3);
+  }
+  // nose
+  var rr = nose.r + (sniffing > 0 ? 18 : 0);
+  ctx.strokeStyle = sniffing > 0 ? '#2f5fbf' : '#3b2f1e';
+  ctx.lineWidth = sniffing > 0 ? 3 : 2;
+  ctx.beginPath();
+  ctx.arc(nose.x, nose.y, rr, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = '#3b2f1e';
+  ctx.beginPath();
+  ctx.arc(nose.x, nose.y, 6, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+var frame = 0;
+function loop() {
+  frame++;
+  if (frame % 2 === 0) spawn();
+  step();
+  var c = countNear();
+  document.getElementById('count').textContent = c;
+  if (c > best) { best = c; document.getElementById('best').textContent = best; }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function pos(e) {
+  var r = canvas.getBoundingClientRect();
+  var t = e.touches ? e.touches[0] : e;
+  return { x: (t.clientX - r.left) * W / r.width, y: (t.clientY - r.top) * H / r.height };
+}
+function down(e) {
+  var p = pos(e);
+  var dx = p.x - nose.x, dy = p.y - nose.y;
+  if (dx * dx + dy * dy < 60 * 60) { dragging = true; e.preventDefault(); }
+}
+function move(e) {
+  if (!dragging) return;
+  var p = pos(e);
+  nose.x = Math.max(0, Math.min(W, p.x));
+  nose.y = Math.max(0, Math.min(H, p.y));
+  e.preventDefault();
+}
+function up() { dragging = false; }
+canvas.addEventListener('mousedown', down);
+canvas.addEventListener('mousemove', move);
+window.addEventListener('mouseup', up);
+canvas.addEventListener('touchstart', down, { passive: false });
+canvas.addEventListener('touchmove', move, { passive: false });
+canvas.addEventListener('touchend', up);
+
+document.getElementById('bSniff').onclick = function () { sniffing = 25; };
+document.getElementById('bReset').onclick = function () { dots = []; best = 0; document.getElementById('best').textContent = 0; };
+document.getElementById('bWall').onclick = function () {
+  wall.on = !wall.on;
+  this.textContent = wall.on ? 'Wall: on' : 'Wall: off';
+  this.className = wall.on ? 'on' : '';
+};
+
+loop();
+</script>
+</body>
+</html>

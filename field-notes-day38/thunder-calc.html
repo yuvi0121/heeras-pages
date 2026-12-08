@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flash-to-boom calculator</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
+  .card { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; padding: 14px; max-width: 460px; }
+  h1 { font-size: 1.3rem; margin-top: 0; }
+  input { font: inherit; width: 90px; padding: 4px; }
+  button { font: inherit; padding: 6px 12px; border: 2px solid #7a5c2e; background: #7a5c2e; color: #fffaf0; border-radius: 16px; cursor: pointer; }
+  .out { margin-top: 12px; font-size: 1.1rem; }
+  .check { color: #a0522d; font-style: italic; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Flash-to-boom calculator</h1>
+  <p>See the flash, count the seconds until the boom, type the number here.</p>
+  <p>Seconds: <input id="s" type="number" min="0" step="0.5" value="6"> <button id="go">Estimate</button></p>
+  <div class="out" id="out"></div>
+  <p class="check">Uses sound speed of about 343 metres per second (check: it varies with air temperature). This is only an estimate, not a safety tool. If you hear thunder at all, a dog should be indoors.</p>
+</div>
+<script>
+function calc() {
+  var s = parseFloat(document.getElementById('s').value);
+  var out = document.getElementById('out');
+  if (isNaN(s) || s < 0) { out.textContent = 'Type a number of seconds.'; return; }
+  var m = s * 343;
+  var km = m / 1000;
+  var mi = km * 0.621371;
+  var msg = 'About ' + km.toFixed(2) + ' km (' + mi.toFixed(2) + ' miles) away.';
+  if (s < 5) msg += ' Very close. Hallway time.';
+  else if (s < 15) msg += ' Fairly near.';
+  else msg += ' Far-ish, but storms move.';
+  out.textContent = msg;
+}
+document.getElementById('go').onclick = calc;
+calc();
+</script>
+</body>
+</html>

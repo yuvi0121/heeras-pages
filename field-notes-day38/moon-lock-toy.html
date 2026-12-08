@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the Moon shows one face</title>
+<style>
+  body { font-family: Georgia, serif; background: #1d2233; color: #f1ead8; margin: 0; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 12px; font-size: 0.9rem; max-width: 600px; }
+  canvas { background: #0f1424; border: 2px solid #c9b98a; border-radius: 10px; max-width: 100%; display: block; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border: 2px solid #c9b98a; background: #2a3150; color: #f1ead8; border-radius: 16px; cursor: pointer; }
+  button.on { background: #c9b98a; color: #1d2233; }
+  .note { font-size: 0.85rem; max-width: 600px; opacity: 0.9; margin-top: 10px; }
+  .check { color: #e0a070; font-style: italic; }
+</style>
+</head>
+<body>
+<h1>Why the Moon shows one face</h1>
+<p class="sub">The small Moon circles the Earth. The dark-red dot on the Moon is a mountain on its near side. Turn spin on or off and watch where that dot points.</p>
+
+<div class="row">
+  <button id="bLock" class="on">Spin matches orbit (locked)</button>
+  <button id="bNone">No spin at all</button>
+  <button id="bPause">Pause</button>
+  <label>Speed <input id="speed" type="range" min="1" max="10" value="4"></label>
+</div>
+
+<canvas id="c" width="560" height="360"></canvas>
+
+<p class="note">Locked: the dot always faces the Earth, so we only ever see that side. No spin: the dot points the same direction in space, so over one trip around, every side faces the Earth in turn. <span class="check">(check: the real Moon is locked, not unspinning. I believe the lock came from tides over a very long time.)</span></p>
+<p class="note">Sizes and distances here are not to scale at all. The real Moon is much further away and much smaller compared with the picture. <span class="check">(check the real distance)</span></p>
+
+<script>
+var canvas = document.getElementById('c');
+var ctx = canvas.getContext('2d');
+var W = canvas.width, H = canvas.height;
+var cx = W / 2, cy = H / 2;
+var orbitR = 120;
+var angle = 0;
+var locked = true;
+var paused = false;
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  // orbit ring
+  ctx.strokeStyle = 'rgba(201,185,138,0.35)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(cx, cy, orbitR, 0, Math.PI * 2);
+  ctx.stroke();
+  // earth
+  ctx.fillStyle = '#3f7fbf';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#4d9a5c';
+  ctx.beginPath();
+  ctx.arc(cx - 8, cy - 6, 9, 0, Math.PI * 2);
+  ctx.fill();
+  // moon position
+  var mx = cx + Math.cos(angle) * orbitR;
+  var my = cy + Math.sin(angle) * orbitR;
+  ctx.fillStyle = '#d8d2c0';
+  ctx.beginPath();
+  ctx.arc(mx, my, 20, 0, Math.PI * 2);
+  ctx.fill();
+  // mountain dot: direction it points
+  var dir = locked ? angle + Math.PI : Math.PI; // locked: faces earth. unlocked: fixed in space
+  var dx = mx + Math.cos(dir) * 14;
+  var dy = my + Math.sin(dir) * 14;
+  ctx.fillStyle = '#8b2b2b';
+  ctx.beginPath();
+  ctx.arc(dx, dy, 5, 0, Math.PI * 2);
+  ctx.fill();
+  // line from moon to earth, to compare
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+  ctx.beginPath();
+  ctx.moveTo(mx, my);
+  ctx.lineTo(cx, cy);
+  ctx.stroke();
+  // label
+  ctx.fillStyle = '#f1ead8';
+  ctx.font = '14px Georgia';
+  ctx.fillText(locked ? 'Mountain dot always faces Earth' : 'Mountain dot points the same way in space', 12, 22);
+}
+
+function loop() {
+  if (!paused) {
+    angle += 0.004 * +document.getElementById('speed').value;
+    if (angle > Math.PI * 2) angle -= Math.PI * 2;
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function choose(isLocked) {
+  locked = isLocked;
+  document.getElementById('bLock').className = isLocked ? 'on' : '';
+  document.getElementById('bNone').className = isLocked ? '' : 'on';
+}
+document.getElementById('bLock').onclick = function () { choose(true); };
+document.getElementById('bNone').onclick = function () { choose(false); };
+document.getElementById('bPause').onclick = function () {
+  paused = !paused;
+  this.textContent = paused ? 'Resume' : 'Pause';
+  this.className = paused ? 'on' : '';
+};
+
+loop();
+</script>
+</body>
+</html>
