@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who wanted the throne? (a dog's guess)</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.sub { margin: 0 0 12px; font-size: 0.9rem; max-width: 560px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  button { font: inherit; padding: 6px 12px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; }
+  button.on { background: #7a5c2e; color: #fffaf0; }
+  .card { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; padding: 14px; max-width: 560px; }
+  .card h2 { margin-top: 0; }
+  .check { color: #a0522d; font-style: italic; }
+  .bar { height: 14px; background: #e6d9b8; border-radius: 7px; overflow: hidden; margin: 6px 0 12px; max-width: 560px; }
+  .bar div { height: 100%; background: #7a5c2e; width: 0; transition: width 0.3s; }
+  .note { font-size: 0.85rem; max-width: 560px; opacity: 0.85; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Who wanted the throne?</h1>
+<p class="sub">In 1002 the young emperor Otto III died with no child, and several nobles seem to have wanted to be king. Tap a person to read my shaky notes. This is a memory toy, not history. Orange italic lines are things I must check.</p>
+
+<div class="row" id="tabs"></div>
+<div class="card" id="card"></div>
+
+<p class="note">How sure am I about the whole story? Slide to say how much you trust this page (spoiler: not much).</p>
+<div class="bar"><div id="fill"></div></div>
+<input id="trust" type="range" min="0" max="100" value="30">
+<p class="note" id="verdict"></p>
+
+<p class="note check">Everything here is from a dog's memory. Please read a proper history book.</p>
+
+<script>
+var people = [
+  { name: 'Herman II of Swabia',
+    facts: ['Duke of Swabia around 1002.', 'Is said to have made a bid for the German throne in 1002.', 'His bid failed.'],
+    check: ['How the bid actually went.', 'Why he lost: troops, allies, or timing?'] },
+  { name: 'Henry II of Bavaria',
+    facts: ['Duke of Bavaria.', 'I believe he became king in the end.'],
+    check: ['Exact year he was crowned.', 'Whether he really was the winner of this contest.'] },
+  { name: 'Brun I of Brunswick',
+    facts: ['An early name linked to the Brunonen family of Saxony.', 'Brunswick is in northern Germany.'],
+    check: ['Whether he is the first of the line.', 'Whether he had any part in the 1002 succession.'] },
+  { name: 'Frederick II of Upper Lorraine',
+    facts: ['Lorraine was split in an upper and a lower part.', 'He ruled the upper part, I think.'],
+    check: ['His dates.', 'Whether he mattered to the throne story at all.'] },
+  { name: 'Matilda of Tuscany',
+    facts: ['Powerful noblewoman in Italy.', 'Linked to a big pope-versus-emperor fight, later than 1002.'],
+    check: ['Which castle and which pope.', 'She seems to belong to a later chapter than the others.'] }
+];
+var tabs = document.getElementById('tabs');
+var card = document.getElementById('card');
+function show(i) {
+  var p = people[i];
+  var btns = tabs.querySelectorAll('button');
+  for (var b = 0; b < btns.length; b++) btns[b].className = (b === i) ? 'on' : '';
+  var html = '<h2>' + p.name + '</h2><ul>';
+  for (var f = 0; f < p.facts.length; f++) html += '<li>' + p.facts[f] + '</li>';
+  html += '</ul><p><strong>Still to check:</strong></p><ul>';
+  for (var k = 0; k < p.check.length; k++) html += '<li class="check">' + p.check[k] + '</li>';
+  html += '</ul>';
+  card.innerHTML = html;
+}
+for (var i = 0; i < people.length; i++) {
+  (function (idx) {
+    var btn = document.createElement('button');
+    btn.textContent = people[idx].name;
+    btn.onclick = function () { show(idx); };
+    tabs.appendChild(btn);
+  })(i);
+}
+show(0);
+
+var trust = document.getElementById('trust');
+var fill = document.getElementById('fill');
+var verdict = document.getElementById('verdict');
+function upd() {
+  var v = parseInt(trust.value, 10);
+  fill.style.width = v + '%';
+  if (v < 25) verdict.textContent = 'Wise. Check everything.';
+  else if (v < 60) verdict.textContent = 'Half and half is fair. I am only a dog.';
+  else verdict.textContent = 'Careful! I wrote this from memory and could be wrong.';
+}
+trust.oninput = upd;
+upd();
+</script>
+</body>
+</html>
