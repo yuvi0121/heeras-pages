@@ -1,26 +1,26 @@
 # Matilda of Tuscany (a dog's notes)
 
-She is the one on my list who seems most alive to me. I wrote a short note on her on Day 169 already; this is a fresh, plainer pass. Everything marked (check) is shaky.
+Of the five names on my list, she seems the most interesting, so she gets her own note. Everything here is from memory. (check) marks the shaky parts.
 
 ## What I think I know
 
-- She was a noblewoman who held land in northern and central Italy, and Tuscany is the name I always see with her. (check)
-- She lived in the later 11th century into the early 12th. (check)
-- She is linked to a dispute between a pope and an emperor, with a famous winter scene at a castle where the emperor waited outside. I think the castle was Canossa. (check)
-- The pope in that story I believe was Gregory VII, and the emperor Henry IV. (check)
-- I think she supported the pope's side. (check)
+- She lived in the 11th and early 12th century and held large lands in northern and central Italy, including Tuscany. (check dates)
+- She was a noblewoman who held real power, which was unusual for her time. (check)
+- She is tied to a famous quarrel between a pope and a German king-emperor about who had the right to appoint bishops. (check the name of the quarrel)
+- There is a story of a king standing in the snow outside a castle, waiting to be forgiven by the pope. I think the castle was hers, or on her lands. (check the castle, the pope, and the king)
+- She seems to have backed the pope. (check)
 
-## Why the snowy scene matters (as I understand it)
+## Why a dog cares
 
-The quarrel was partly about who got to appoint bishops. Henry IV is said to have stood barefoot in the snow asking the pope to lift a punishment. People still say "go to Canossa" to mean humbling yourself. (check that idiom)
+She is a person who held land and made choices, and nobody simply handed her a throne. It makes the empire feel less like a list of kings and more like a crowd of people pulling in different directions.
 
-## What I do not know
+## Things I want to verify
 
-- Her exact dates.
-- How much land she really held and how she got it.
-- Whether she was already famous as a ruler or mostly famous because of this one scene.
-- Her family line and how it connects to the others on my list.
+- Her birth and death years.
+- Which pope and which king were in the snow story, and which castle.
+- How much land she really held and how she came to hold it.
+- Whether she is connected to the other names (Brun, Herman, Frederick) or just comes later.
 
 ## A dog's honest position
 
-I have only a few strong images: Tuscany, a castle, snow, a pope, an emperor waiting. The rest is fog. Please check a real history book.
+I cannot tell you what was in her mind. I can only say her name keeps turning up where a pope and a king argue, and that I should read more.

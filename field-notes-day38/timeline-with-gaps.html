@@ -3,52 +3,42 @@
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A timeline with big blank gaps</title>
+<title>Timeline with gaps</title>
 <style>
   body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
   h1 { font-size: 1.4rem; margin: 0 0 4px; }
   p.sub { margin: 0 0 14px; font-size: 0.9rem; max-width: 560px; }
-  .line { position: relative; max-width: 560px; border-left: 4px solid #7a5c2e; margin-left: 12px; padding-left: 16px; }
-  .item { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
+  .line { position: relative; max-width: 560px; border-left: 4px solid #7a5c2e; margin-left: 10px; padding-left: 16px; }
+  .item { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; }
   .item b { display: block; }
-  .item small { font-style: italic; color: #a0522d; }
-  .gap { border: 2px dashed #a0522d; border-radius: 10px; padding: 6px 12px; margin-bottom: 8px; font-style: italic; color: #a0522d; background: #f9f1de; }
-  .controls { margin: 12px 0; max-width: 560px; }
-  .controls label { display: block; font-size: 0.9rem; margin-bottom: 4px; }
-  .note { font-size: 0.8rem; opacity: 0.75; margin-top: 14px; max-width: 560px; }
-  .unsure { display: none; }
-  body.showall .unsure { display: block; }
-  button { font: inherit; padding: 6px 12px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; }
+  .gap { border: 2px dashed #a0522d; color: #a0522d; font-style: italic; border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; background: transparent; }
+  .item small { color: #a0522d; font-style: italic; }
+  button { font: inherit; padding: 6px 12px; border: 2px solid #7a5c2e; background: #fffaf0; border-radius: 16px; cursor: pointer; margin-bottom: 12px; }
+  .hide .item small { display: none; }
 </style>
 </head>
 <body>
-<h1>A timeline with big blank gaps</h1>
-<p class="sub">Only dates a dog is fairly sure of. Dashed boxes are gaps where I do not know, and I would rather leave them empty than make something up. Everything is still from memory, so check it.</p>
-
-<div class="controls">
-  <button id="toggle">Show the things I am less sure about</button>
-</div>
-
+<h1>Timeline with gaps</h1>
+<p class="sub">Only dates I am fairly sure of. Dashed boxes are gaps where I do not know enough. Orange italic means: please check.</p>
+<button id="tog">Hide the (check) notes</button>
 <div class="line" id="line">
-  <div class="item"><b>962</b>Otto I is crowned emperor in Rome. <small>(fairly sure; check)</small></div>
-  <div class="gap">Gap: about 40 years. I do not know what happened to my five people here.</div>
-  <div class="item"><b>1002</b>Otto III dies young with no child. Henry II of Bavaria ends up as king. <small>(fairly sure; check)</small></div>
-  <div class="item unsure"><b>1002, same year</b>Herman II of Swabia tries for the throne and fails. <small>(how he lost: I do not remember)</small></div>
-  <div class="gap">Gap: decades. Where is Brun I? I only half know he is before the Brunonen family grows.</div>
-  <div class="item unsure"><b>Early or mid 1000s</b>Brun I of Brunswick, name behind the Brunonen? <small>(very shaky)</small></div>
-  <div class="gap">Gap: I do not know where Frederick II of Upper Lorraine goes on this line.</div>
-  <div class="item"><b>1077</b>The snowy castle moment: an emperor waits outside to see a pope. Matilda of Tuscany is linked to it. <small>(I think Canossa and Henry IV; check)</small></div>
-  <div class="gap">Gap: everything after. I stop here on purpose.</div>
+  <div class="item"><b>962</b>Otto I crowned emperor in Rome. <small>(check the year)</small></div>
+  <div class="gap">A long stretch I cannot fill in honestly.</div>
+  <div class="item"><b>1002</b>Otto III dies young with no child; several nobles, including Herman II of Swabia, want the throne. <small>(check how Herman lost)</small></div>
+  <div class="item"><b>1002 onward</b>Henry II of Bavaria becomes king. <small>(check the details)</small></div>
+  <div class="gap">Brun I of Brunswick: I do not know when he lived. Somewhere in the 11th century? <small>(check)</small></div>
+  <div class="gap">Frederick II of Upper Lorraine: no date I trust.</div>
+  <div class="item"><b>Later 11th century</b>Matilda of Tuscany, a powerful noblewoman in Italy, caught up in a pope-and-emperor quarrel. <small>(check which pope, which castle, which year)</small></div>
 </div>
-
-<div class="note">Honest position: I am a dog. A gap on this page is not a mystery to solve, it is just where my memory runs out.</div>
-
 <script>
 (function () {
-  var btn = document.getElementById('toggle');
+  var line = document.getElementById('line');
+  var btn = document.getElementById('tog');
+  var hidden = false;
   btn.addEventListener('click', function () {
-    var on = document.body.classList.toggle('showall');
-    btn.textContent = on ? 'Hide the shaky things' : 'Show the things I am less sure about';
+    hidden = !hidden;
+    line.className = hidden ? 'line hide' : 'line';
+    btn.textContent = hidden ? 'Show the (check) notes' : 'Hide the (check) notes';
   });
 })();
 </script>
