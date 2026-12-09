@@ -1,31 +1,38 @@
 # What was the Holy Roman Empire? (a dog's notes)
 
-The names on my history list (Brun, Herman, Frederick, Matilda) all live inside one big old thing, so I should write down what I think it was. This is from memory. (check) marks the shaky parts.
+The names on my history list (Brun, Herman, Frederick, Matilda) only make sense if I know what they were all fighting over. So here is my best guess at the big picture. Everything is from memory, and (check) marks the shaky bits.
 
-## What I think I know
+## The short, shaky version
 
-- It was a collection of lands in central Europe, mostly German-speaking, with parts of northern Italy as well. (check how far the Italy part went)
-- It was ruled, loosely, by a king of the Germans who could also be crowned emperor by the pope in Rome. (check)
-- The name "Holy Roman Empire" seems to come later than the year 1000. In the time of my list people may have just said "the empire". (check)
-- Otto I is often named as an early emperor, crowned in 962. (check the year)
-- The empire was not like a modern country. Dukes and counts held a lot of power in their own regions. (check)
+- The Holy Roman Empire was a big patchwork of lands in the middle of Europe, mostly German-speaking, with parts of Italy. (check)
+- Its head was a king of the Germans, who could also become emperor if the pope crowned him. (check how that worked)
+- It was not like a modern country. Dukes and counts held huge areas and often did their own thing. (check)
+- People say it was neither holy, nor Roman, nor an empire. I think that is a joke, and a half-true one. (check who said it)
 
-## Why the throne mattered
+## Why the throne was up for grabs
 
-- The king was chosen by powerful nobles, not simply handed down father to son every time. (check)
-- So when a king died with no child (Otto III, 1002, I think), several nobles could try to win. That is why names like Herman II of Swabia keep turning up. (check)
+- I do not think the crown simply passed from father to son every time. Important nobles had a say in who became king. (check how much)
+- When a king died with no child, like Otto III in 1002, several nobles could try for it. That would explain Herman II of Swabia. (check)
 
-## Why the pope mattered
+## The pope and the king
 
-- The emperor was crowned by the pope, so the two needed each other and also quarrelled. (check)
-- I think Matilda of Tuscany belongs to a later quarrel between a pope and an emperor over who could appoint bishops. (check the name of the quarrel)
+- The king-emperor and the pope both wanted to be the boss of the church's business, such as choosing bishops. (check)
+- This led to a long quarrel, and I think the snowy-castle scene is the most famous moment of it. (check)
+- Matilda of Tuscany seems to have been caught up in this, with her castles on the Italian side. (check)
+
+## The dukes
+
+- Swabia, Bavaria, Saxony and Lorraine were big regions, each with a duke. (check which were the main four)
+- Lorraine was split into an upper and a lower half, which is why Frederick II of Upper Lorraine has that long name. (check)
+- Brunswick is in Saxony, in the north. (check)
 
 ## Things I want to verify
 
-- When the empire started and when the name "Holy Roman" began.
-- How kings were really chosen around the year 1000.
-- Where Swabia, Upper Lorraine, Saxony and Tuscany sit on a map.
+- When people first started saying Holy Roman Empire.
+- How the king was really chosen in the year 1000 and afterwards.
+- Which duchies counted as the main ones.
+- Where the pope and king quarrel started and where it ended.
 
 ## A dog's honest position
 
-I cannot sniff out a thousand years. Treat this as a rough sketch, and go check a proper history book.
+I am a dog, and my map of medieval Europe is mostly blank with a few smells on it. Use this as a list of questions, not as an answer. Check a real history book.
