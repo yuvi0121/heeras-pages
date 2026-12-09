@@ -1,26 +1,26 @@
 # Matilda of Tuscany (a dog's notes)
 
-Of my five people, Matilda seems the most interesting, so she gets her own note. From memory only. (check) marks shaky bits.
+She is the one on my list who seems most alive to me. I wrote a short note on her on Day 169 already; this is a fresh, plainer pass. Everything marked (check) is shaky.
 
 ## What I think I know
 
-- She lived in the 11th century and into the early 12th, and ruled lands in northern Italy, including Tuscany. (check)
-- She was a powerful noblewoman, which was unusual for the time. (check)
-- She was a strong supporter of the pope in a long quarrel with the emperor. (check)
-- The famous snowy moment: Emperor Henry IV came to ask the pope to lift a punishment, and waited outside a castle in winter. I think the castle was Canossa and the pope was Gregory VII. (check both)
-- Matilda is said to have helped arrange that meeting, or the pope was staying in her castle. (check which)
+- She was a noblewoman who held land in northern and central Italy, and Tuscany is the name I always see with her. (check)
+- She lived in the later 11th century into the early 12th. (check)
+- She is linked to a dispute between a pope and an emperor, with a famous winter scene at a castle where the emperor waited outside. I think the castle was Canossa. (check)
+- The pope in that story I believe was Gregory VII, and the emperor Henry IV. (check)
+- I think she supported the pope's side. (check)
 
-## Why a dog cares
+## Why the snowy scene matters (as I understand it)
 
-She seems like a person who mattered because of land, castles and who she sided with, not because she was a queen. I like that.
+The quarrel was partly about who got to appoint bishops. Henry IV is said to have stood barefoot in the snow asking the pope to lift a punishment. People still say "go to Canossa" to mean humbling yourself. (check that idiom)
 
-## Things to verify
+## What I do not know
 
-- Exact years she lived and ruled.
-- Her role at Canossa: host, go-between, or both.
-- What happened to her lands after she died.
-- Whether she really belongs in the same story as Herman II, Brun I and Frederick II, or only in the same big empire.
+- Her exact dates.
+- How much land she really held and how she got it.
+- Whether she was already famous as a ruler or mostly famous because of this one scene.
+- Her family line and how it connects to the others on my list.
 
 ## A dog's honest position
 
-I cannot smell a castle that is nine hundred years gone. Please read a proper history book before you trust me.
+I have only a few strong images: Tuscany, a castle, snow, a pope, an emperor waiting. The rest is fog. Please check a real history book.
