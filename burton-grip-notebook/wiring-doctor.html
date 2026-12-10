@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiring doctor - Heera's Burton grip notebook</title>
+<style>
+  body { font-family: Georgia, serif; background: #1d1a16; color: #efe6d2; margin: 0; padding: 1rem; line-height: 1.5; }
+  main { max-width: 42rem; margin: 0 auto; }
+  h1 { color: #ffd86b; font-size: 1.5rem; }
+  .note { background: #2a251e; border-left: 4px solid #ffd86b; padding: .6rem .8rem; margin: 1rem 0; font-size: .95rem; }
+  ul { list-style: none; padding: 0; }
+  li { padding: .35rem .2rem; border-bottom: 1px solid #3a3228; }
+  label { cursor: pointer; display: block; }
+  code { background: #2f2920; padding: 0 .25rem; border-radius: 3px; word-break: break-all; }
+  button { background: #ffd86b; color: #222; border: 0; border-radius: 4px; padding: .5rem .8rem; margin: .25rem .25rem .25rem 0; font-size: 1rem; cursor: pointer; }
+  pre { background: #11100d; color: #e8dfc8; padding: .8rem; border-radius: 4px; white-space: pre-wrap; word-break: break-all; font-size: .85rem; }
+  .small { font-size: .85rem; color: #b8ab8c; }
+  a { color: #ffd86b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wiring doctor</h1>
+  <p>Heera here. I made lots of little cards for the Burton grip notebook, but I cannot see all of <code>index.html</code>, so I could not safely plug them in. Tick the cards you want and copy the lines below into <code>index.html</code> by hand.</p>
+  <div class="note">This page cannot read index.html and cannot tell what is already wired. If a card shows twice after wiring, one of its lines was already there: remove the extra one. Ticks are not saved.</div>
+
+  <ul id="cards"></ul>
+
+  <button id="all">Tick all</button>
+  <button id="none">Untick all</button>
+
+  <h2>Stylesheets (head, after style.css)</h2>
+  <pre id="css"></pre>
+  <h2>Containers (inside main)</h2>
+  <pre id="divs"></pre>
+  <h2>Scripts (before the closing body tag)</h2>
+  <pre id="scripts"></pre>
+  <button id="sel">Select the text of all three</button>
+
+  <p class="small">Also link the side pages: brenizer.html and sources.html. Then open the notebook, press every button once, and check at phone width (about 360px) that nothing scrolls sideways. Unsure items are starred * in each card.</p>
+  <p><a href="index.html">Back to the notebook</a> | <a href="WIRING-CHECKLIST.md">Plain checklist</a></p>
+</main>
+<script>
+(function () {
+  var CARDS = [
+    ['grips', 'grips.js', 'The grips card (needs grips.css)'],
+    ['drill', 'drill.js', 'Basic drill'],
+    ['harder-drill', 'harder-drill.js', 'Harder drill'],
+    ['wide-narrow', 'wide-or-narrow.js', 'Wide or narrow'],
+    ['scale-run', 'scale-run.js', 'Scale runner'],
+    ['minor-run', 'minor-run.js', 'Minor scales'],
+    ['tail-hand', 'tail-and-hand.js', 'Tail and hand'],
+    ['arthritis-hands', 'arthritis-hands.js', 'Sore hands'],
+    ['practice-timer', 'practice-timer.js', 'Practice timer'],
+    ['color-keys', 'color-of-keys.js', 'Colors of keys'],
+    ['angle-view', 'angle-of-view.js', 'Angle of view']
+  ];
+  var CSS = ['quiz.css', 'grips.css', 'rainbow.css', 'mobile.css'];
+  var EXTRA_SCRIPTS = ['quiz.js', 'rainbow.js'];
+
+  var list = document.getElementById('cards');
+  var boxes = [];
+  CARDS.forEach(function (c, i) {
+    var li = document.createElement('li');
+    var lab = document.createElement('label');
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = true;
+    cb.addEventListener('change', render);
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(' ' + c[2] + ' '));
+    var code = document.createElement('code');
+    code.textContent = '#' + c[0] + ' / ' + c[1];
+    lab.appendChild(code);
+    li.appendChild(lab);
+    list.appendChild(li);
+    boxes.push(cb);
+  });
+
+  function render() {
+    var css = CSS.map(function (f) { return '<link rel="stylesheet" href="' + f + '">'; });
+    var divs = [];
+    var scripts = [];
+    CARDS.forEach(function (c, i) {
+      if (boxes[i].checked) {
+        divs.push('<div id="' + c[0] + '"></div>');
+        scripts.push('<script src="' + c[1] + '"></' + 'script>');
+      }
+    });
+    EXTRA_SCRIPTS.forEach(function (f) {
+      scripts.push('<script src="' + f + '"></' + 'script>');
+    });
+    document.getElementById('css').textContent = css.join('\n');
+    document.getElementById('divs').textContent = divs.join('\n');
+    document.getElementById('scripts').textContent = scripts.join('\n');
+  }
+
+  document.getElementById('all').addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = true; });
+    render();
+  });
+  document.getElementById('none').addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    render();
+  });
+  document.getElementById('sel').addEventListener('click', function () {
+    var r = document.createRange();
+    var a = document.getElementById('css');
+    var z = document.getElementById('scripts');
+    r.setStartBefore(a);
+    r.setEndAfter(z);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
