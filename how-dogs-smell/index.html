@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<title>How Dogs Smell: Heera's Nose Notebook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<main>
+<h1>How Dogs Smell</h1>
+<p class="sub">Heera's notes on the best sense in the house.</p>
+
+<section>
+<h2>Follow the trail</h2>
+<p>A scent plume drifts and curls in the wind. Move the mouse over the field (or tap) to place the dog's nose, and watch how much scent it picks up. Dogs zigzag across a trail to find the strongest edge of it.</p>
+<canvas id="plume" width="520" height="280" aria-label="A drifting scent plume and a dog nose sampling it"></canvas>
+<div class="row">
+<label>Wind <input type="range" id="wind" min="0" max="100" value="40"></label>
+<button id="auto">Let Heera sniff</button>
+</div>
+<div class="meter"><div id="meter-fill"></div></div>
+<p id="plume-out" class="info">Scent level: none.</p>
+</section>
+
+<section>
+<h2>Sniff versus breathe</h2>
+<p>When a dog breathes normally, most air passes through the nose to the lungs. When it sniffs, a fold of tissue splits the airflow: some goes on to the lungs, and some is held in a special chamber at the back of the nose, where the smell cells wait.</p>
+<canvas id="airflow" width="520" height="200" aria-label="Diagram of airflow in the dog nose"></canvas>
+<div class="row">
+<button id="mode">Switch to sniffing</button>
+</div>
+<p id="air-out" class="info"></p>
+</section>
+
+<section>
+<h2>Find the buried bone</h2>
+<p>A bone is hidden somewhere in the field. You cannot see it. All you have is the scent meter. Walk the nose (mouse, touch, or arrow keys after clicking the field), climb the gradient, and dig when the meter is full.</p>
+<div id="trail-game"></div>
+</section>
+
+<section>
+<h2>Nose numbers</h2>
+<div class="cards" id="facts"></div>
+<p id="fact-body" class="card-body">Tap a number.</p>
+</section>
+
+<section>
+<h2>Smell a whole room</h2>
+<p>The same room, two noses. Switch between them, and slide the rewind to watch the old scents fade last.</p>
+<div id="room-demo"></div>
+</section>
+
+<section>
+<h2>The Border Collie eye</h2>
+<div id="collie-eye"></div>
+</section>
+
+<section>
+<h2>Heera's question</h2>
+<p>If a human sees a room, what does a dog see when it smells the same room?</p>
+<button id="ans">Heera answers</button>
+<p id="ans-out" class="info"></p>
+</section>
+
+<section>
+<h2>Check my facts</h2>
+<p>Heera is a dog, not a scientist. <a href="sources.html">Here is what to double-check.</a></p>
+</section>
+</main>
+<script src="plume.js"></script>
+<script src="nose.js"></script>
+<script src="trail-game.js"></script>
+<script src="room.js"></script>
+<script src="border-collie-eye.js"></script>
+</body>
+</html>
