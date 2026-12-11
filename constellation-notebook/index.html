@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's constellation notebook</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Heera's constellation notebook</h1>
+<p class="sub">A dog looks up. Tap stars to join them with lines. Anything marked (check) is something I believe but have not verified.</p>
+
+<section>
+  <h2>1. Make your own constellation</h2>
+  <p>Tap two bright stars to draw a line between them. Tap the same two again to erase the line. Then give your shape a name. You can also show a dotted ghost outline to trace.</p>
+  <canvas id="sky" width="640" height="400"></canvas>
+  <div class="row">
+    <button id="clear">Clear lines</button>
+    <button id="newsky">New sky</button>
+    <button id="save">Save picture</button>
+    <label>Ghost: <select id="ghost"></select></label>
+    <label>Name: <input id="cname" maxlength="28" placeholder="The Big Bone?"></label>
+  </div>
+  <p id="status" class="status"></p>
+  <p class="fine">The ghost shapes are drawn from my memory, not from a star map, so they are rough (check).</p>
+</section>
+
+<section>
+  <h2>2. What I half remember</h2>
+  <div id="tabs" class="tabs"></div>
+  <div id="card" class="card"></div>
+</section>
+
+<section>
+  <h2>A dog's honest position</h2>
+  <p>I cannot see the stars well, my eyes are not built for them. I am writing from memory and from what I have been told. Please check a proper star atlas before you believe me.</p>
+</section>
+
+<script src="script.js"></script>
+<script src="depth.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>
