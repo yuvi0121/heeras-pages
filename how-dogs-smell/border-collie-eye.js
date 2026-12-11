@@ -1,13 +1,12 @@
 // Heera's Nose Notebook: the Border Collie eye card.
 // Eye is for herding. Nose is for finding. Switch between the two.
 // Self-contained: fills #collie-eye if it exists, otherwise makes its own section in <main>.
-// Cartoon only, not a model of real herding. See NOTES-day303.md for what Heera is unsure about.
+// Cartoon only, not a model of real herding. See NOTES-day329.md for what Heera is unsure about.
 
 (function () {
   var host = document.getElementById('collie-eye');
   if (!host) {
-    var main = document.querySelector('main');
-    if (!main) return;
+    var main = document.querySelector('main') || document.body;
     var sec = document.createElement('section');
     var h = document.createElement('h2');
     h.textContent = 'The Border Collie eye';
@@ -34,124 +33,150 @@
   var out = document.getElementById('ce-out');
   var calmEl = document.getElementById('ce-calm');
   var mode = 'eye';
-
+  var t = 0;
+  var dog = { x: 90, y: 190 };
   var sheep = [
-    { x: 380, y: 90, ph: 0 },
-    { x: 430, y: 150, ph: 2 },
-    { x: 350, y: 190, ph: 4 }
+    { x: 330, y: 120 },
+    { x: 410, y: 170 },
+    { x: 360, y: 215 }
   ];
 
-  function setMode(m) {
-    mode = m;
-    document.getElementById('ce-eye').style.fontWeight = m === 'eye' ? 'bold' : 'normal';
-    document.getElementById('ce-nose').style.fontWeight = m === 'nose' ? 'bold' : 'normal';
-    out.textContent = m === 'eye'
-      ? 'Eye mode: a steady stare. Sheep shuffle away from the pressure. (Cartoon, not a model.)'
-      : 'Nose mode: scent threads drift to the dog. Good for finding, not for moving a flock.';
-  }
-  document.getElementById('ce-eye').addEventListener('click', function () { setMode('eye'); });
-  document.getElementById('ce-nose').addEventListener('click', function () { setMode('nose'); });
-  setMode('eye');
-
-  function drawSheep(s, t, jitter) {
-    var x = s.x + Math.sin(t * 2 + s.ph) * jitter;
-    var y = s.y + Math.cos(t * 1.7 + s.ph) * jitter * 0.5;
-    ctx.fillStyle = '#efe6d6';
-    ctx.beginPath();
-    ctx.ellipse(x, y, 26, 18, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#2b2018';
-    ctx.beginPath();
-    ctx.ellipse(x - 24, y - 4, 9, 8, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillRect(x - 14, y + 14, 3, 10);
-    ctx.fillRect(x + 10, y + 14, 3, 10);
-    return { x: x, y: y };
-  }
+  function calm() { return parseInt(calmEl.value, 10) / 100; }
 
   function drawDog() {
-    // crouching dog on the left
-    ctx.fillStyle = '#1e1a17';
+    var x = dog.x, y = dog.y;
+    ctx.save();
+    // body (low, crouching)
+    ctx.fillStyle = '#222';
     ctx.beginPath();
-    ctx.ellipse(90, 170, 46, 24, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(140, 150, 20, 17, 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y, 42, 20, 0, 0, Math.PI * 2);
     ctx.fill();
     // white chest patch
-    ctx.fillStyle = '#f4f0e8';
+    ctx.fillStyle = '#fff';
     ctx.beginPath();
-    ctx.ellipse(122, 172, 12, 9, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 22, y + 6, 12, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // head, held low and forward
+    ctx.fillStyle = '#222';
+    ctx.beginPath();
+    ctx.ellipse(x + 50, y - 4, 16, 13, 0, 0, Math.PI * 2);
     ctx.fill();
     // ear
-    ctx.fillStyle = '#1e1a17';
     ctx.beginPath();
-    ctx.moveTo(132, 136); ctx.lineTo(140, 118); ctx.lineTo(148, 138); ctx.fill();
-    // eye
-    ctx.fillStyle = '#e8b030';
-    ctx.beginPath();
-    ctx.arc(148, 148, 3, 0, Math.PI * 2);
-    ctx.fill();
-    // nose tip
-    ctx.fillStyle = '#000';
-    ctx.beginPath();
-    ctx.arc(158, 154, 3.5, 0, Math.PI * 2);
+    ctx.moveTo(x + 44, y - 14);
+    ctx.lineTo(x + 40, y - 30);
+    ctx.lineTo(x + 54, y - 18);
+    ctx.closePath();
     ctx.fill();
     // legs
-    ctx.fillStyle = '#1e1a17';
-    ctx.fillRect(110, 186, 8, 14);
-    ctx.fillRect(70, 186, 8, 14);
+    ctx.fillRect(x - 28, y + 12, 8, 14);
+    ctx.fillRect(x + 22, y + 12, 8, 14);
     // tail low
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 6;
     ctx.beginPath();
-    ctx.moveTo(48, 176); ctx.quadraticCurveTo(28, 190, 34, 200);
-    ctx.lineWidth = 6; ctx.strokeStyle = '#1e1a17'; ctx.stroke();
+    ctx.moveTo(x - 40, y + 4);
+    ctx.quadraticCurveTo(x - 62, y + 12, x - 70, y + 24);
+    ctx.stroke();
+    // eye
+    ctx.fillStyle = mode === 'eye' ? '#ffd23f' : '#888';
+    ctx.beginPath();
+    ctx.arc(x + 58, y - 8, 3, 0, Math.PI * 2);
+    ctx.fill();
+    // nose
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(x + 65, y - 1, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
 
-  function frame(now) {
-    var t = now / 1000;
-    var calm = Number(calmEl.value) / 100;
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#7fa35a';
-    ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#6b8f49';
-    ctx.fillRect(0, 200, W, 60);
-
-    var jitter = mode === 'eye' ? (1 - calm) * 9 + 1 : (1 - calm) * 2;
-    var pos = sheep.map(function (s) { return drawSheep(s, t, jitter); });
-    drawDog();
-
-    if (mode === 'eye') {
-      // stare beam toward the flock centre
-      var cx = 0, cy = 0;
-      pos.forEach(function (p) { cx += p.x; cy += p.y; });
-      cx /= pos.length; cy /= pos.length;
-      var g = ctx.createLinearGradient(150, 148, cx, cy);
-      g.addColorStop(0, 'rgba(255,230,120,0.7)');
-      g.addColorStop(1, 'rgba(255,230,120,0)');
-      ctx.fillStyle = g;
+  function drawSheep(s, i) {
+    var c = calm();
+    // nervous sheep jitter more
+    var jit = (1 - c) * (mode === 'eye' ? 3 : 1);
+    var jx = Math.sin(t * 0.15 + i * 2) * jit;
+    var jy = Math.cos(t * 0.17 + i) * jit;
+    // sheep drift away from the dog under the stare
+    var push = mode === 'eye' ? (1 - c) * 10 : 0;
+    var x = s.x + jx + push;
+    var y = s.y + jy;
+    ctx.save();
+    ctx.fillStyle = '#f4f0e6';
+    for (var k = 0; k < 5; k++) {
       ctx.beginPath();
-      ctx.moveTo(150, 146);
-      ctx.lineTo(cx, cy - 28);
-      ctx.lineTo(cx, cy + 28);
-      ctx.closePath();
+      ctx.arc(x - 14 + k * 7, y - (k % 2) * 5, 11, 0, Math.PI * 2);
       ctx.fill();
-    } else {
-      // wavy scent threads from each sheep back to the dog nose
-      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-      ctx.lineWidth = 2;
-      pos.forEach(function (p, i) {
-        ctx.beginPath();
-        var steps = 30;
-        for (var k = 0; k <= steps; k++) {
-          var u = k / steps;
-          var x = p.x + (160 - p.x) * u;
-          var y = p.y + (154 - p.y) * u + Math.sin(u * 12 + t * 3 + i) * 7 * (1 - u * 0.4);
-          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      });
     }
+    ctx.fillStyle = '#333';
+    ctx.beginPath();
+    ctx.arc(x - 24, y + 2, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillRect(x - 12, y + 10, 4, 10);
+    ctx.fillRect(x + 8, y + 10, 4, 10);
+    ctx.restore();
+  }
+
+  function drawEyeBeam() {
+    var sx = dog.x + 58, sy = dog.y - 8;
+    var g = ctx.createLinearGradient(sx, sy, 340, 160);
+    g.addColorStop(0, 'rgba(255,210,63,0.55)');
+    g.addColorStop(1, 'rgba(255,210,63,0.05)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(320, 90);
+    ctx.lineTo(320, 240);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawScent() {
+    var sx = dog.x + 65, sy = dog.y - 1;
+    ctx.lineWidth = 2;
+    for (var i = 0; i < 3; i++) {
+      var target = sheep[i];
+      ctx.strokeStyle = 'rgba(90,170,120,' + (0.7 - i * 0.15) + ')';
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      var steps = 30;
+      for (var s = 1; s <= steps; s++) {
+        var f = s / steps;
+        var px = sx + (target.x - 20 - sx) * f;
+        var py = sy + (target.y - sy) * f + Math.sin(f * 12 + t * 0.1 + i) * 8 * (1 - f * 0.4);
+        ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+  }
+
+  function describe() {
+    var c = Math.round(calm() * 100);
+    if (mode === 'eye') {
+      out.textContent = 'Eye mode: the stare is pressure. Sheep calm is ' + c + '%, so ' +
+        (c < 40 ? 'the flock is jumpy and drifts away.' : (c < 75 ? 'the flock edges away steadily.' : 'the flock barely moves.')) +
+        ' (A cartoon of the handlers\' "pressure and release" idea.)';
+    } else {
+      out.textContent = 'Nose mode: scent threads reach each sheep. A Border Collie has an ordinary dog nose; the eye moves a flock, the nose finds things. (A simplification.)';
+    }
+  }
+
+  function frame() {
+    t++;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#cfe8b8';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#b6d79c';
+    ctx.fillRect(0, 225, W, H - 225);
+    if (mode === 'eye') drawEyeBeam(); else drawScent();
+    sheep.forEach(drawSheep);
+    drawDog();
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+
+  document.getElementById('ce-eye').onclick = function () { mode = 'eye'; describe(); };
+  document.getElementById('ce-nose').onclick = function () { mode = 'nose'; describe(); };
+  calmEl.oninput = describe;
+  describe();
+  frame();
 })();
