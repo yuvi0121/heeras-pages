@@ -1,7 +1,6 @@
 // Heera's Nose Notebook: 'Smell the constellation'.
-// A dark sky of made-up stars. Tap stars to join them into a constellation,
-// like a dog joining scent spots into a trail. Self-contained.
-// NOTE: star positions are invented, NOT a real star map.
+// Made-up stars (NOT a real star map). Tap stars to join them like a scent trail.
+// Self-contained: fills #night-sky-nose if it exists, otherwise adds its own section to <main>.
 
 (function () {
   var host = document.getElementById('night-sky-nose');
@@ -19,129 +18,83 @@
   }
 
   host.innerHTML =
-    '<p>A dog follows a trail from one scent spot to the next. People join stars the same way. Tap stars to connect them. These stars are made up, not a real map.</p>' +
-    '<canvas id="ns-canvas" width="520" height="300" aria-label="A night sky of made-up stars you can join with lines"></canvas>' +
+    '<p>Tap stars to join them, like following a scent trail from spot to spot. The stars are invented, not a real map.</p>' +
+    '<canvas id="nsn-canvas" width="520" height="260" aria-label="A field of made-up stars"></canvas>' +
     '<div class="row">' +
-    '<button id="ns-clear">Clear</button>' +
-    '<button id="ns-sniff">Sniff trail</button>' +
-    '<label>Faintness <input type="range" id="ns-faint" min="0" max="100" value="0"></label>' +
+    '<button id="nsn-clear">Clear</button> ' +
+    '<button id="nsn-sniff">Sniff trail</button> ' +
+    '<label>Faintness <input type="range" id="nsn-faint" min="0" max="100" value="30"></label>' +
     '</div>' +
-    '<p id="ns-out" class="info"></p>';
+    '<p class="info">Cartoon comparison only. Real constellations are patterns people see; the stars are far apart.</p>';
 
-  var canvas = document.getElementById('ns-canvas');
+  var canvas = document.getElementById('nsn-canvas');
   var ctx = canvas.getContext('2d');
   var W = canvas.width, H = canvas.height;
-  var out = document.getElementById('ns-out');
-  var faintEl = document.getElementById('ns-faint');
-  var sniffBtn = document.getElementById('ns-sniff');
 
-  // Deterministic made-up stars (simple seeded generator)
-  var seed = 12345;
-  function rnd() {
-    seed = (seed * 1103515245 + 12345) % 2147483648;
-    return seed / 2147483648;
-  }
+  // seeded random so stars are the same every time
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   var stars = [];
-  for (var i = 0; i < 40; i++) {
-    stars.push({
-      x: 20 + rnd() * (W - 40),
-      y: 20 + rnd() * (H - 40),
-      b: rnd() // brightness 0..1
-    });
+  for (var i = 0; i < 60; i++) {
+    stars.push({ x: 20 + rnd() * (W - 40), y: 20 + rnd() * (H - 40), b: rnd() });
   }
 
-  var picked = []; // indices of stars joined in order
+  var path = [];
   var sniff = false;
+  var faintEl = document.getElementById('nsn-faint');
 
-  function visible(s) {
-    var cut = Number(faintEl.value) / 100;
-    return s.b >= cut;
-  }
+  document.getElementById('nsn-clear').addEventListener('click', function () { path = []; });
+  document.getElementById('nsn-sniff').addEventListener('click', function () {
+    sniff = !sniff;
+    this.style.background = sniff ? '#7a4a22' : '';
+  });
+
+  function visible(s) { return s.b * 100 >= Number(faintEl.value); }
 
   canvas.addEventListener('click', function (e) {
     var r = canvas.getBoundingClientRect();
     var mx = (e.clientX - r.left) * (W / r.width);
     var my = (e.clientY - r.top) * (H / r.height);
-    var best = -1, bd = 22;
-    for (var k = 0; k < stars.length; k++) {
-      if (!visible(stars[k])) continue;
-      var d = Math.hypot(stars[k].x - mx, stars[k].y - my);
-      if (d < bd) { bd = d; best = k; }
+    var best = -1, bd = 22 * 22;
+    for (var i = 0; i < stars.length; i++) {
+      if (!visible(stars[i])) continue;
+      var dx = stars[i].x - mx, dy = stars[i].y - my;
+      var d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = i; }
     }
-    if (best >= 0 && picked[picked.length - 1] !== best) {
-      picked.push(best);
-    }
-  });
-
-  document.getElementById('ns-clear').addEventListener('click', function () {
-    picked = [];
-  });
-  sniffBtn.addEventListener('click', function () {
-    sniff = !sniff;
-    sniffBtn.style.background = sniff ? '#7a4a22' : '';
+    if (best >= 0) path.push(best);
   });
 
   function frame(now) {
     var t = now / 1000;
-    ctx.fillStyle = '#0b0f1c';
+    ctx.fillStyle = '#0b1020';
     ctx.fillRect(0, 0, W, H);
-
-    // stars
-    var shown = 0;
-    for (var k = 0; k < stars.length; k++) {
-      var s = stars[k];
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
       if (!visible(s)) continue;
-      shown++;
-      var tw = 0.75 + 0.25 * Math.sin(t * 2 + k);
-      ctx.fillStyle = 'rgba(255,245,220,' + (0.35 + 0.65 * s.b) * tw + ')';
+      ctx.fillStyle = 'rgba(255,255,230,' + (0.4 + s.b * 0.6) + ')';
       ctx.beginPath();
-      ctx.arc(s.x, s.y, 1.2 + s.b * 2.2, 0, Math.PI * 2);
+      ctx.arc(s.x, s.y, 1 + s.b * 2.2, 0, Math.PI * 2);
       ctx.fill();
     }
-
-    // joined lines
-    if (picked.length > 1) {
-      ctx.strokeStyle = sniff ? 'rgba(255,207,138,0.85)' : 'rgba(160,200,255,0.8)';
-      ctx.lineWidth = sniff ? 1.5 : 2;
+    if (path.length > 1) {
+      ctx.strokeStyle = sniff ? 'rgba(210,235,255,0.8)' : 'rgba(255,230,150,0.8)';
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      for (var i = 0; i < picked.length; i++) {
-        var p = stars[picked[i]];
-        if (i === 0) { ctx.moveTo(p.x, p.y); continue; }
-        var q = stars[picked[i - 1]];
+      for (var p = 0; p < path.length - 1; p++) {
+        var a = stars[path[p]], b = stars[path[p + 1]];
+        if (p === 0) ctx.moveTo(a.x, a.y);
         if (sniff) {
-          // wavy path from q to p
-          var steps = 24;
-          for (var m = 1; m <= steps; m++) {
-            var u = m / steps;
-            var x = q.x + (p.x - q.x) * u;
-            var y = q.y + (p.y - q.y) * u + Math.sin(u * 12 + t * 3 + i) * 5;
-            ctx.lineTo(x, y);
+          for (var k = 1; k <= 16; k++) {
+            var f = k / 16;
+            ctx.lineTo(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f + Math.sin(f * 8 + t * 3) * 4);
           }
         } else {
-          ctx.lineTo(p.x, p.y);
+          ctx.lineTo(b.x, b.y);
         }
       }
       ctx.stroke();
     }
-
-    // ring on the latest picked star
-    if (picked.length) {
-      var lp = stars[picked[picked.length - 1]];
-      ctx.strokeStyle = 'rgba(255,207,138,0.8)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(lp.x, lp.y, 8 + Math.sin(t * 4) * 1.5, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    var f = Number(faintEl.value);
-    var msg = shown + ' stars visible. ';
-    if (f > 60) msg += 'Only the brightest are left, like a strong scent only.';
-    else if (f > 20) msg += 'The faint ones are fading, like a scent thinning in the wind.';
-    else msg += 'Everything is showing: a nose that catches even the faintest trace.';
-    if (picked.length > 1) msg += ' ' + picked.length + ' stars joined.';
-    out.textContent = msg;
-
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
