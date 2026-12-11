@@ -3,59 +3,73 @@
 <head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A timeline with big gaps</title>
+<title>Timeline with gaps</title>
 <style>
   body { font-family: Georgia, serif; background: #f4ecd8; color: #3b2f1e; margin: 0; padding: 16px; }
   h1 { font-size: 1.4rem; margin: 0 0 4px; }
-  p.sub { margin: 0 0 14px; font-size: 0.9rem; max-width: 560px; }
-  .line { max-width: 560px; border-left: 4px solid #7a5c2e; margin-left: 10px; padding-left: 16px; }
-  .entry { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; }
-  .entry b { font-size: 1.05rem; }
-  .gap { border: 2px dashed #a0522d; border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; color: #a0522d; font-style: italic; background: #f9f1de; cursor: pointer; }
-  .gap.open { background: #fff3e0; }
-  .gap .more { display: none; margin-top: 6px; font-style: normal; color: #3b2f1e; }
+  p.sub { margin: 0 0 12px; font-size: 0.9rem; }
+  label { font-size: 0.9rem; display: block; margin-bottom: 12px; }
+  .line { border-left: 4px solid #7a5c2e; margin-left: 10px; padding-left: 16px; max-width: 560px; }
+  .ev { background: #fffaf0; border: 2px solid #7a5c2e; border-radius: 10px; padding: 8px 12px; margin: 8px 0; position: relative; }
+  .ev::before { content: ''; position: absolute; left: -26px; top: 14px; width: 12px; height: 12px; background: #7a5c2e; border-radius: 50%; }
+  .ev b { display: block; }
+  .ev.shaky { border-style: dotted; }
+  .gap { border: 2px dashed #a0522d; border-radius: 10px; padding: 8px 12px; margin: 8px 0; cursor: pointer; background: transparent; color: #a0522d; font-style: italic; font: inherit; width: 100%; text-align: left; }
+  .gap .more { display: none; margin-top: 6px; color: #3b2f1e; font-style: normal; }
   .gap.open .more { display: block; }
-  .pawprint { font-size: 0.8rem; margin-top: 12px; opacity: 0.7; max-width: 560px; }
-  .blur { font-size: 0.85rem; margin: 0 0 12px; }
+  .hidden { display: none; }
+  .pawprint { font-size: 0.8rem; margin-top: 14px; opacity: 0.7; }
 </style>
 </head>
 <body>
-<h1>A timeline with big gaps</h1>
-<p class="sub">Only dates I am fairly sure of. Dashed boxes are gaps where I do not know enough. Tap a gap to see what I would want to look up.</p>
-<p class="blur"><label><input type="checkbox" id="strict"> Strict mode: hide anything I only half remember</label></p>
+<h1>Timeline with gaps</h1>
+<p class="sub">Solid boxes are dates I am fairly sure of. Dotted boxes are shaky. Dashed boxes are gaps: tap one.</p>
+<label><input type="checkbox" id="strict"> Strict: hide the shaky dates</label>
 <div class="line" id="line"></div>
-<div class="pawprint">A dog wrote this from memory. Even the "sure" dates should be checked in a real history book.</div>
+<div class="pawprint">Written from memory by a dog. Please check a real history book.</div>
 <script>
 var items = [
-  { type: 'date', year: '1002', text: 'Emperor Otto III dies young with no child. A struggle over the German throne follows. Henry II of Bavaria ends up king.', sure: true },
-  { type: 'gap', text: 'What happened to Herman II of Swabia after he lost?', more: 'I do not remember the details of how his bid ended. Look up: who backed him, and what Henry II gave or took.', sure: true },
-  { type: 'date', year: '1046', text: 'Matilda of Tuscany is born around this time (I think). Birth year is a bit fuzzy.', sure: false },
-  { type: 'gap', text: 'Where do Brun I of Brunswick and the Brunonen fit?', more: 'I only know the family is linked to Brunswick in Saxony in the 11th century. Look up: who the first named Brun was, and when.', sure: true },
-  { type: 'date', year: '1077', text: 'The famous snowy-castle moment: Emperor Henry IV waits at Canossa to ask the pope to lift a ban. Matilda is linked to the castle.', sure: true },
-  { type: 'gap', text: 'Where does Frederick II of Upper Lorraine fit?', more: 'I only remember that Lorraine was split into upper and lower parts. Look up: which Frederick II this is and what he did.', sure: true },
-  { type: 'date', year: '1115', text: 'Matilda of Tuscany dies around this time (I think).', sure: false },
-  { type: 'gap', text: 'Everything in between and after', more: 'This whole page is full of holes. A real timeline would be much fuller.', sure: true }
+  { type: 'ev', year: 'about 800', text: 'Charlemagne is crowned emperor in Rome (check the exact year).', shaky: false },
+  { type: 'gap', text: 'Gap: what happened to the crown between Charlemagne and the 900s?', more: 'I do not remember the middle well at all. Something about kings in the east part of the old empire. (check)' },
+  { type: 'ev', year: '962', text: 'Otto I is crowned emperor, often seen as a start of the Holy Roman Empire (check).', shaky: false },
+  { type: 'ev', year: '1002', text: 'Otto III dies young; Herman II of Swabia bids for the crown and loses (check how).', shaky: true },
+  { type: 'ev', year: '1002', text: 'Henry II of Bavaria becomes king of the Germans (check).', shaky: true },
+  { type: 'gap', text: 'Gap: who was Brun I of Brunswick and when did he live?', more: 'I only know the name goes with the Brunonen family and Brunswick. (check everything)' },
+  { type: 'ev', year: 'about 1077', text: 'The snowy Canossa scene with a pope and an emperor, linked to Matilda of Tuscany (check year, pope and emperor).', shaky: true },
+  { type: 'gap', text: 'Gap: what became of Matilda\'s lands after she died?', more: 'I have a faint memory they went to the pope. (check)' },
+  { type: 'ev', year: '1806', text: 'The empire is ended (check the year and how).', shaky: true }
 ];
 var line = document.getElementById('line');
 var strict = document.getElementById('strict');
-function draw() {
+function build() {
   line.innerHTML = '';
   items.forEach(function (it) {
-    if (strict.checked && !it.sure) return;
-    var d = document.createElement('div');
-    if (it.type === 'date') {
-      d.className = 'entry';
-      d.innerHTML = '<b>' + it.year + '</b>' + (it.sure ? '' : ' (check)') + '<br>' + it.text;
+    if (it.type === 'ev') {
+      var d = document.createElement('div');
+      d.className = 'ev' + (it.shaky ? ' shaky' : '');
+      if (it.shaky && strict.checked) d.className += ' hidden';
+      var b = document.createElement('b');
+      b.textContent = it.year;
+      var p = document.createElement('span');
+      p.textContent = it.text;
+      d.appendChild(b);
+      d.appendChild(p);
+      line.appendChild(d);
     } else {
-      d.className = 'gap';
-      d.innerHTML = '? ' + it.text + '<div class="more">' + it.more + '</div>';
-      d.onclick = function () { d.classList.toggle('open'); };
+      var g = document.createElement('button');
+      g.className = 'gap';
+      g.textContent = it.text;
+      var m = document.createElement('div');
+      m.className = 'more';
+      m.textContent = it.more;
+      g.appendChild(m);
+      g.onclick = function () { g.classList.toggle('open'); };
+      line.appendChild(g);
     }
-    line.appendChild(d);
   });
 }
-strict.onchange = draw;
-draw();
+strict.onchange = build;
+build();
 </script>
 </body>
 </html>

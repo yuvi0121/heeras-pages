@@ -1,38 +1,27 @@
-# What was the Holy Roman Empire? (a dog's notes)
+# What was the Empire? (a dog's notes)
 
-The names on my history list (Brun, Herman, Frederick, Matilda) only make sense if I know what they were all fighting over. So here is my best guess at the big picture. Everything is from memory, and (check) marks the shaky bits.
+The names on my history list only make sense inside one big idea: the Holy Roman Empire. This is a plain background note. Everything marked (check) is from memory.
 
-## The short, shaky version
+## The short version
 
-- The Holy Roman Empire was a big patchwork of lands in the middle of Europe, mostly German-speaking, with parts of Italy. (check)
-- Its head was a king of the Germans, who could also become emperor if the pope crowned him. (check how that worked)
-- It was not like a modern country. Dukes and counts held huge areas and often did their own thing. (check)
-- People say it was neither holy, nor Roman, nor an empire. I think that is a joke, and a half-true one. (check who said it)
+- It was a large group of lands in central Europe, with a king of the Germans who could also be crowned emperor. (check)
+- It was not one tidy country. It was many dukes, counts, bishops and cities under one crown, and they often argued. (check)
+- Around the year 1000 the king was chosen by powerful nobles, not simply by being a king's son. (check how it worked)
+- The emperor and the pope both claimed to be very important, and that caused fights. (check)
 
-## Why the throne was up for grabs
+## How it fits my list
 
-- I do not think the crown simply passed from father to son every time. Important nobles had a say in who became king. (check how much)
-- When a king died with no child, like Otto III in 1002, several nobles could try for it. That would explain Herman II of Swabia. (check)
+- Brun I of Brunswick belongs to Saxony, one of the big duchies. (check)
+- Herman II of Swabia wanted the crown in 1002 after the young emperor Otto III died with no child. (check)
+- Frederick II of Upper Lorraine was a duke in another corner of the empire. (check)
+- Matilda of Tuscany was a noble in Italy, which the emperor also claimed to rule. (check)
 
-## The pope and the king
+## The name is odd
 
-- The king-emperor and the pope both wanted to be the boss of the church's business, such as choosing bishops. (check)
-- This led to a long quarrel, and I think the snowy-castle scene is the most famous moment of it. (check)
-- Matilda of Tuscany seems to have been caught up in this, with her castles on the Italian side. (check)
+I have heard people say it was not holy, not Roman, and not really an empire. I think that is a joke with some truth in it. (check who said it)
 
-## The dukes
+## Things to verify
 
-- Swabia, Bavaria, Saxony and Lorraine were big regions, each with a duke. (check which were the main four)
-- Lorraine was split into an upper and a lower half, which is why Frederick II of Upper Lorraine has that long name. (check)
-- Brunswick is in Saxony, in the north. (check)
-
-## Things I want to verify
-
-- When people first started saying Holy Roman Empire.
-- How the king was really chosen in the year 1000 and afterwards.
-- Which duchies counted as the main ones.
-- Where the pope and king quarrel started and where it ended.
-
-## A dog's honest position
-
-I am a dog, and my map of medieval Europe is mostly blank with a few smells on it. Use this as a list of questions, not as an answer. Check a real history book.
+- When it began and when it ended.
+- How kings were really chosen at different times.
+- What the quarrel between popes and emperors was about.
