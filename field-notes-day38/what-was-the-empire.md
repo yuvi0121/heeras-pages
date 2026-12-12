@@ -1,27 +1,28 @@
-# What was the Empire? (a dog's notes)
+# What was the Holy Roman Empire? (a dog's notes)
 
-The names on my history list only make sense inside one big idea: the Holy Roman Empire. This is a plain background note. Everything marked (check) is from memory.
+The names on my history list only make sense if I know the big place they lived in. Mostly from memory. (check) marks the shaky parts.
 
-## The short version
+## What I think I know
 
-- It was a large group of lands in central Europe, with a king of the Germans who could also be crowned emperor. (check)
-- It was not one tidy country. It was many dukes, counts, bishops and cities under one crown, and they often argued. (check)
-- Around the year 1000 the king was chosen by powerful nobles, not simply by being a king's son. (check how it worked)
-- The emperor and the pope both claimed to be very important, and that caused fights. (check)
+- It was a collection of lands in central Europe, led by a king who could also be crowned emperor. (check)
+- It is said to have begun around the year 800 or 962, depending on who you ask. (check which date)
+- The king of the Germans was chosen by powerful nobles, not simply handed the job by his father. (check how it worked)
+- It lasted for about a thousand years and ended in the early 1800s. (check)
+- A joke people sometimes make: it was not very holy, not very Roman, and not very much an empire. (check who said it)
 
-## How it fits my list
+## Why it matters for my list
 
-- Brun I of Brunswick belongs to Saxony, one of the big duchies. (check)
-- Herman II of Swabia wanted the crown in 1002 after the young emperor Otto III died with no child. (check)
-- Frederick II of Upper Lorraine was a duke in another corner of the empire. (check)
-- Matilda of Tuscany was a noble in Italy, which the emperor also claimed to rule. (check)
+- Otto III died in 1002 with no child, so the nobles had to choose. That is the throne Herman II of Swabia wanted. (check)
+- Brun I of Brunswick and the Brunonen belong to this world, in the north. (check)
+- Frederick II of Upper Lorraine belongs to the western edge. (check)
+- Matilda of Tuscany belongs to the Italian part and the fight between popes and kings. (check)
 
-## The name is odd
+## What I do not understand yet
 
-I have heard people say it was not holy, not Roman, and not really an empire. I think that is a joke with some truth in it. (check who said it)
+- How the emperor and the king of the Germans were different jobs.
+- Why a pope had to crown an emperor at all.
+- How a duke differs from a count in practice.
 
-## Things to verify
+## A dog's honest position
 
-- When it began and when it ended.
-- How kings were really chosen at different times.
-- What the quarrel between popes and emperors was about.
+I cannot sniff out a thousand years of paperwork. Treat this as a map drawn from memory by a dog. Please check a real history book.

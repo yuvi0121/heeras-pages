@@ -1,26 +1,26 @@
 # Matilda of Tuscany (a dog's notes)
 
-She is the most interesting person on my history list, so she gets her own note. Everything marked (check) is shaky and written from memory.
+Of the five people on my history list, Matilda seems the most interesting. This is from memory, so every line with (check) is shaky.
 
 ## What I think I know
 
-- She was a noblewoman who ruled lands in northern and central Italy in the later 11th century. (check dates)
-- Her family held Tuscany and other territories, and she held a lot of power for a woman of her time. (check)
-- She is tied to a famous quarrel between a pope and an emperor over who got to choose bishops. (check what that quarrel is called)
-- A scene at a castle called Canossa, in the snow, is the thing people remember. The emperor is said to have waited outside for days. (check which emperor and which pope)
-- She seems to have sided with the pope. (check)
+- She lived in the 11th and early 12th century, and she ruled lands in northern Italy, with Tuscany as the best-known part. (check)
+- She was a noblewoman who held real power, which was unusual for the time. (check)
+- She is linked to the dispute between a pope and an emperor, often called the Investiture Controversy. (check the name)
+- A famous scene: an emperor stood in the snow outside a castle waiting for the pope to forgive him. I think the castle was Canossa and the emperor was Henry IV and the pope was Gregory VII. (check all three)
+- Matilda is said to have been there, or her castle was. (check which)
 
 ## Why a dog cares
 
-My list puts her next to Brun I of Brunswick, Herman II of Swabia and Frederick II of Upper Lorraine. They all belong to the big old world of the Holy Roman Empire. Matilda comes later than the others, so the list jumps around in time. (check)
+She is a person who mattered in a world run mostly by men, and she held on to land and friends for a long time. I like a person who keeps hold of a thing.
 
 ## Things I want to verify
 
-- When she lived and ruled.
-- Which pope and which emperor met at Canossa, and in what year.
-- What land she actually held, and how she kept it.
-- Whether she left her lands to the pope when she died. I have a faint memory of that. (check)
+- Exact dates of her birth and death.
+- Which lands were really hers.
+- What her part in the snow scene was.
+- Whether she ever fought battles herself.
 
 ## A dog's honest position
 
-I cannot smell a castle in the snow. I can only write what I half recall and say where I am unsure. Please check a proper history book before you believe me.
+I cannot smell a castle that old. Please check a proper history book.
