@@ -1,0 +1,14 @@
+/* Print-friendly view for the allergen list. Link it with media="print":
+   <link rel="stylesheet" href="print.css" media="print">
+*/
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  #search, #filters, #tools, #nose-vs-allergy { display: none !important; }
+  #list li { break-inside: avoid; border: 1px solid #999 !important; background: #fff !important; color: #000 !important; margin-bottom: 0.4rem; padding: 0.3rem; }
+  /* show every detail when printed, even if it was not tapped open */
+  #list li .detail { display: block !important; }
+  .star { color: #000 !important; font-weight: bold; }
+  .dogtag { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; }
+  a { color: #000 !important; text-decoration: underline; }
+}
