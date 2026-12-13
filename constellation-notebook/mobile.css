@@ -1,0 +1,43 @@
+/* Phone-width pass for constellation-notebook.
+   Add to index.html <head> AFTER style.css:
+   <link rel="stylesheet" href="mobile.css">
+   I could not see style.css whole, so these are gentle overrides only. */
+
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.5em; }
+  h2 { font-size: 1.2em; }
+  section { padding-left: 8px; padding-right: 8px; }
+  button, select, input[type="text"], input:not([type]) {
+    min-height: 40px;
+    font-size: 16px;
+  }
+  input[type="range"] { width: 100%; }
+  .row label { width: 100%; }
+}
