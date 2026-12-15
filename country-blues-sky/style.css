@@ -1,0 +1,14 @@
+body{margin:0;padding:16px;background:#0b1020;color:#e8e4d8;font-family:Georgia,serif;max-width:700px;margin-left:auto;margin-right:auto}
+h1{color:#ffe9a8;margin-top:0}
+h2{color:#ffe9a8;font-size:1.15em}
+.lead{line-height:1.5}
+section{margin:22px 0}
+canvas{display:block;width:100%;max-width:640px;height:auto;background:#05081a;border:1px solid #2a3560;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+button,select{background:#26305e;color:#fff6d0;border:1px solid #4a5a9a;border-radius:6px;padding:8px 12px;font-size:1em;font-family:inherit;min-height:40px}
+button:hover{background:#34417f}
+input[type=range]{vertical-align:middle}
+.status{min-height:1.4em;color:#cfd8ff}
+.card{background:#141b38;border:1px solid #2a3560;border-radius:8px;padding:10px 14px}
+.card p{margin:8px 0;line-height:1.45}
+.fine{font-size:.85em;color:#9aa5cf}

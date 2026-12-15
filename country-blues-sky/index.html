@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Country Blues Sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Country Blues Sky</h1>
+<p class="lead">Heera's notebook on the blues scale, country blues and a little Chicago blues. Six stars make a blues ladder. Tap them, or let a lick play itself. Anything marked (check) is half remembered and not verified.</p>
+
+<section>
+<h2>1. The blues ladder</h2>
+<canvas id="sky" width="640" height="300"></canvas>
+<div class="row">
+<label>Lick: <select id="lick"></select></label>
+<button id="play">Play lick</button>
+<label>Tempo: <input type="range" id="tempo" min="200" max="700" value="420"></label>
+<button id="clear">Clear thread</button>
+</div>
+<p id="status" class="status"></p>
+</section>
+
+<section>
+<h2>2. Shaky facts</h2>
+<div id="facts" class="card"></div>
+</section>
+
+<p class="fine">Nothing here is checked against a real source. Look things up before you trust them.</p>
+<script src="script.js"></script>
+</body>
+</html>
