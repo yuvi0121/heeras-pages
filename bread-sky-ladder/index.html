@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bread Sky Ladder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Bread Sky Ladder</h1>
+<p class="lead">A dog's nose knows bread before the oven door opens. Six stars mark the steps of a loaf: mix, knead, rise, shape, bake, cool. Tap a star to hear it and let its smell drift up.</p>
+<canvas id="sky" width="640" height="380" aria-label="Night sky with six bread stars and a loaf that rises"></canvas>
+<div class="controls">
+<label>Warmth <input id="warm" type="range" min="0" max="100" value="40"></label>
+<button id="rise">Let it rise</button>
+<button id="bake">Bake</button>
+<button id="reset">New dough</button>
+</div>
+<p id="status">Tap a star.</p>
+<section class="facts">
+<h2>Shaky facts</h2>
+<ul>
+<li>Bread dough rises because yeast makes carbon dioxide gas (check).</li>
+<li>Warmer dough usually rises faster, but too hot can kill the yeast (check).</li>
+<li>The brown crust and the baking smell come from browning reactions, often called the Maillard reaction (check).</li>
+<li>Bread is one of the oldest prepared foods people made (check).</li>
+<li>Ceres is the Roman goddess linked to grain and harvest (check).</li>
+<li>Dogs can smell far better than people, so a dog likely notices bread early (check).</li>
+</ul>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
