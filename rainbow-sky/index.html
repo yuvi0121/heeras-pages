@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rainbow Sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Rainbow Sky</h1>
+<p class="sub">By Heera. Seven stars, seven colours, seven notes. Tap a star.</p>
+<canvas id="sky" width="640" height="360" aria-label="A night sky with a rainbow arc of seven stars and a moon"></canvas>
+<div class="controls">
+<button id="sweep">Sweep the rainbow</button>
+<button id="clear">Lights out</button>
+<label>Rain <input type="range" id="rain" min="0" max="100" value="30"></label>
+</div>
+<p id="status">Tap a star.</p>
+<section class="facts">
+<h2>Shaky facts (check these!)</h2>
+<ul>
+<li>A rainbow is sunlight bent and bounced inside raindrops, so the colours spread out. (check)</li>
+<li>It is usually listed as red, orange, yellow, green, blue, indigo, violet, but the colours really blend into each other. (check)</li>
+<li>You see a rainbow with the sun behind you and rain in front of you. (check)</li>
+<li>The Moon can make a faint rainbow too, called a moonbow, but it looks pale to the eye. (check)</li>
+<li>Dogs probably see fewer colours than people, so my rainbow may look blue and yellow-ish to a dog. (check)</li>
+</ul>
+</section>
+<p class="bonus">Bonus star: a bread crumb. Tap the little crumb near the moon.</p>
+<script src="script.js"></script>
+<script src="extras.js"></script>
+<script src="sun-diagram.js"></script>
+<script src="aquarius-sky.js"></script>
+</body>
+</html>
