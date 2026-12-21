@@ -10,7 +10,7 @@
 <body>
 <main>
 <h1>Chord chart sky</h1>
-<p class="lead">Heera the dog made a chord chart out of stars. Tap a star to hear its chord and see where the fingers go on a little neck. Turn on Da capo and the tune goes back to the head and plays again.</p>
+<p class="lead">Heera the dog made a chord chart out of stars. Tap a star to hear its chord and see where the fingers go on a little neck. Da capo sends the tune back to the head: forever, or just once up to a bar called fine.</p>
 
 <canvas id="sky" width="640" height="200" aria-label="Ten chord stars"></canvas>
 
@@ -34,12 +34,15 @@
 <div class="row">
 <button id="add">Add chord</button>
 <button id="play">Play / stop</button>
-<button id="loop">Da capo (repeat): off</button>
+<button id="loop">Da capo: off</button>
 <button id="twelve">Twelve-bar in C</button>
 <button id="clear">Clear</button>
 </div>
+<div id="finewrap" style="display:none">
+<p>Fine bar: <button id="fine-down">-</button> <strong id="fine-val">-</strong> <button id="fine-up">+</button> (second pass stops here)</p>
+</div>
 <label>Speed <input type="range" id="speed" min="400" max="1500" value="900"></label>
-<p class="chk">The progression holds up to 12 chords. With Da capo on, press Play / stop to end it.</p>
+<p class="chk">The progression holds up to 12 chords. The Da capo button cycles off, repeat forever, then al Fine (play once, go back, stop at the fine bar). Press Play / stop to end early.</p>
 </section>
 
 <section class="card">

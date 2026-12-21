@@ -19,7 +19,8 @@ var NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 
 var sky=document.getElementById('sky'),sc=sky.getContext('2d');
 var neck=document.getElementById('neck'),nc=neck.getContext('2d');
-var sel=-1,prog=[],ctx=null,timer=null,playing=-1,playPos=-1,capo=0,uke=false,lefty=false,strumMs=40,loopOn=false,daCapo=false;
+// loopMode: 'off' | 'repeat' (forever) | 'alfine' (once, then stop at fine bar)
+var sel=-1,prog=[],ctx=null,timer=null,playing=-1,playPos=-1,capo=0,uke=false,lefty=false,strumMs=40,loopMode='off',fineBar=0;
 var pos=CHORDS.map(function(c,i){var col=i%5,row=Math.floor(i/5);return{x:60+col*130,y:60+row*80+(col%2?14:-8)}});
 
 function audio(){if(!ctx){var A=window.AudioContext||window.webkitAudioContext;if(A)ctx=new A();}return ctx;}
@@ -42,7 +43,6 @@ function sound(i){
  });
 }
 
-// Name of the chord that actually sounds when a capo is on.
 function soundingName(i){
  var n=CHORDS[i].n,root=n.charAt(0),rest=n.slice(1);
  var at=NAMES.indexOf(root);
@@ -117,41 +117,56 @@ sky.addEventListener('click',function(e){
 });
 
 function idx(n){for(var i=0;i<CHORDS.length;i++)if(CHORDS[i].n===n)return i;return 0;}
+
+function clampFine(){
+ if(!prog.length){fineBar=0;return;}
+ if(fineBar<1||fineBar>prog.length)fineBar=prog.length;
+}
 function showProg(){
  var el=document.getElementById('prog');
  el.innerHTML='';
  if(!prog.length){el.textContent='Nothing yet. Tap a star, then press Add.';return;}
+ clampFine();
  prog.forEach(function(ci,j){
   var s=document.createElement('span');
-  s.className='bar'+(j===playPos?' on':'');
-  s.textContent=(j+1)+' '+CHORDS[ci].n;
+  var cls='bar'+(j===playPos?' on':'');
+  if(loopMode==='alfine'&&j===fineBar-1)cls+=' finemark';
+  s.className=cls;
+  s.textContent=(j+1)+' '+CHORDS[ci].n+((loopMode==='alfine'&&j===fineBar-1)?' (fine)':'');
   el.appendChild(s);
  });
  var tail=document.createElement('span');
  tail.className='bar fine';
- tail.textContent=loopOn?(daCapo?'D.C. (back to the top, again and again)':'repeat on'):'fine';
+ if(loopMode==='repeat')tail.textContent='D.C. (back to the top, again and again)';
+ else if(loopMode==='alfine')tail.textContent='D.C. al Fine (once, then stop at bar '+fineBar+')';
+ else tail.textContent='fine';
  el.appendChild(tail);
+ var fv=document.getElementById('fine-val');
+ if(fv)fv.textContent=fineBar||'-';
 }
 document.getElementById('add').onclick=function(){
  if(sel<0){document.getElementById('prog').textContent='Tap a star first.';return;}
- if(prog.length<12)prog.push(sel);
+ if(prog.length<12){prog.push(sel);if(loopMode!=='alfine'||fineBar===0||fineBar===prog.length-1)fineBar=prog.length;}
  showProg();drawSky();
 };
 function stopPlay(){if(timer){clearTimeout(timer);timer=null;}playing=-1;playPos=-1;}
 document.getElementById('clear').onclick=function(){
- stopPlay();prog=[];showProg();drawSky();
+ stopPlay();prog=[];fineBar=0;showProg();drawSky();
 };
 document.getElementById('twelve').onclick=function(){
  var t=['C','C','C','C','F','F','C','C','G','F','C','G'];
- stopPlay();prog=t.map(idx);showProg();drawSky();
+ stopPlay();prog=t.map(idx);fineBar=prog.length;showProg();drawSky();
 };
 document.getElementById('play').onclick=function(){
  if(timer){stopPlay();showProg();drawSky();return;}
  if(!prog.length)return;
- var j=0;
+ clampFine();
+ var j=0,pass=1;
  (function step(){
-  if(j>=prog.length){
-   if(loopOn){j=0;}
+  var last=(loopMode==='alfine'&&pass>=2)?fineBar:prog.length;
+  if(j>=last){
+   if(loopMode==='repeat'){j=0;}
+   else if(loopMode==='alfine'&&pass===1){j=0;pass=2;last=fineBar;}
    else{timer=null;playing=-1;playPos=-1;showProg();drawSky();return;}
   }
   playing=prog[j];playPos=j;
@@ -162,10 +177,19 @@ document.getElementById('play').onclick=function(){
  })();
 };
 document.getElementById('loop').onclick=function(){
- loopOn=!loopOn;
- this.textContent='Da capo (repeat): '+(loopOn?'on':'off');
- daCapo=loopOn;
+ if(loopMode==='off')loopMode='repeat';
+ else if(loopMode==='repeat')loopMode='alfine';
+ else loopMode='off';
+ var txt={off:'off',repeat:'repeat forever',alfine:'al Fine (once)'};
+ this.textContent='Da capo: '+txt[loopMode];
+ document.getElementById('finewrap').style.display=(loopMode==='alfine')?'block':'none';
  showProg();
+};
+document.getElementById('fine-down').onclick=function(){
+ if(prog.length&&fineBar>1){fineBar--;showProg();}
+};
+document.getElementById('fine-up').onclick=function(){
+ if(prog.length&&fineBar<prog.length){fineBar++;showProg();}
 };
 document.getElementById('capo').oninput=function(){
  capo=+this.value;
@@ -196,9 +220,11 @@ var FACTS=[
 'A capo clamps across the neck and raises every string by the same number of semitones, so the same shapes sound higher. (check)',
 'The sounding chord name is the shape name moved up by the capo fret, in semitones. (check)',
 'The twelve-bar preset follows the common pattern of four bars of I, two of IV, two of I, then V IV I V. (check)',
-'Da capo is Italian for "from the head": go back to the start. Italian music often writes D.C. and then al Fine to say where to stop. (check)',
+'Da capo is Italian for "from the head": go back to the start. (check)',
+'Al Fine means "to the end": in written music, D.C. al Fine says go back to the head and play until the bar marked Fine, then stop. (check)',
+'In this toy the fine bar is whichever bar you choose with the - and + buttons; the first pass plays everything, the second stops there. (check)',
 'The ukulele shapes and tuning (G C E A) are from memory and may be a little off. (check)',
-'The new E and A shapes are from memory too. (check)',
+'The E and A shapes are from memory too. (check)',
 'The note frequencies in this toy are computed from open strings and may be a little off. (check)',
 'The left-handed flip just mirrors the diagram; a left-handed player usually restrings or plays the neck the other way round. (check)'
 ];
