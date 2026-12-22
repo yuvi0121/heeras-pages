@@ -1,209 +1,197 @@
-// border-collie-sky.js
-// A self-contained card for Sitting 22 of the constellation notebook.
-// Idea: Border Collie. Five stars are sheep on a dark hillside. Tap a star to
-// light it and read a line. 'Herd' makes a collie dot run a gentle arc around
-// the lit sheep and pull them into a tight cluster. A 'Eye' slider sets how
-// strong the stare is (how tight the cluster gets). Soft sine notes on tap.
-// No network, no external files. Every fact is tagged (check).
+/* border-collie-sky.js, Heera, sitting 24.
+   A self-contained card. A dark field with a flock of five pale dots (sheep)
+   and five stars above. Tap a star to send a dog (a gold dot) running around
+   the flock in a wide arc; the sheep drift together into a tight bunch.
+   A Gather button does it with the whole sky at once, a Scatter button lets
+   the flock spread again. No network. Facts are all tagged (check).
+   Wire in with: <script src="border-collie-sky.js"></script> before </body>.
+*/
 (function () {
   'use strict';
 
-  var W = 560, H = 300;
-  var stars = [
-    { name: 'Straggler', x: 90,  y: 190, line: 'The one at the back. Collies are often described as watching the straggler first (check).', note: 220.00 },
-    { name: 'Wanderer',  x: 210, y: 120, line: 'Always drifting toward the fence. A collie tends to cut it off quietly (check).', note: 261.63 },
-    { name: 'Leader',    x: 320, y: 215, line: 'The bold one the others follow. Herding dogs often read the group, not each sheep (check).', note: 329.63 },
-    { name: 'Dozer',     x: 420, y: 140, line: 'Half asleep on the slope. A gentle stare can be enough to wake it (check).', note: 392.00 },
-    { name: 'Lamb',      x: 495, y: 205, line: 'Small and fast. Border Collies are often said to be quick and responsive to commands (check).', note: 440.00 }
-  ];
-  var lit = [false, false, false, false, false];
-  var eye = 50;          // 0..100, stare strength
-  var herding = false;
-  var t = 0;             // herd progress 0..1
-  var anim = null;
-  var audio = null;
+  var W = 640, H = 300;
+  var host = document.createElement('section');
+  host.style.cssText = 'max-width:680px;margin:24px auto;padding:12px;background:#0b1026;color:#e8e8f4;border-radius:10px;font-family:sans-serif;';
 
-  var facts = [
-    'Border Collies are a herding breed that comes from the area around the Anglo-Scottish border (check).',
-    'Herding dogs often use a low, fixed look called "the eye" to move stock without touching it (check).',
-    'Many people rank the Border Collie among the most trainable breeds (check).',
-    'A dog gathers sheep by running wide arcs so it does not scatter them (check).'
-  ];
+  var title = document.createElement('h2');
+  title.textContent = 'Border collie sky';
+  title.style.cssText = 'margin:0 0 6px;font-size:1.2em;';
+  host.appendChild(title);
 
-  function build() {
-    var host = document.createElement('section');
-    host.className = 'card';
-    host.id = 'border-collie-sky-card';
-    host.style.cssText = 'margin:1.2em auto;max-width:600px;padding:12px;border-radius:12px;background:#10162b;color:#e8ecff;font-family:sans-serif;';
-    host.innerHTML =
-      '<h2 style="margin:0 0 6px;font-size:1.2em;">15. A sky of sheep and a Border Collie</h2>' +
-      '<canvas id="bcs-canvas" width="' + W + '" height="' + H + '" style="width:100%;height:auto;background:#0a0f20;border-radius:8px;display:block;touch-action:manipulation;"></canvas>' +
-      '<div id="bcs-line" style="min-height:2.6em;margin:8px 0;font-size:0.95em;">Tap a sheep-star to light it.</div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
-      '<button id="bcs-herd" type="button">Herd</button>' +
-      '<button id="bcs-reset" type="button">Scatter again</button>' +
-      '<label style="display:flex;gap:6px;align-items:center;">Eye <input id="bcs-eye" type="range" min="0" max="100" value="50"></label>' +
-      '</div>' +
-      '<details style="margin-top:10px;"><summary>Shaky facts (all unchecked)</summary><ul id="bcs-facts" style="padding-left:1.2em;"></ul></details>';
-    var sections = document.querySelectorAll('section');
-    var last = sections.length ? sections[sections.length - 1] : null;
-    if (last && last.parentNode) last.parentNode.insertBefore(host, last);
-    else (document.body || document.documentElement).appendChild(host);
-    var ul = host.querySelector('#bcs-facts');
-    facts.forEach(function (f) {
-      var li = document.createElement('li');
-      li.textContent = f;
-      ul.appendChild(li);
-    });
-    return host;
+  var blurb = document.createElement('p');
+  blurb.textContent = 'Tap a star and the dog runs wide round the flock. The sheep drift together. I made up the sheep rules myself, so it is a toy, not a lesson.';
+  blurb.style.cssText = 'margin:0 0 8px;font-size:0.9em;opacity:0.85;';
+  host.appendChild(blurb);
+
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  cv.style.cssText = 'width:100%;max-width:640px;height:auto;display:block;background:#05081a;border-radius:8px;touch-action:manipulation;';
+  host.appendChild(cv);
+  var ctx = cv.getContext('2d');
+
+  var row = document.createElement('div');
+  row.style.cssText = 'margin:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;';
+  host.appendChild(row);
+
+  function mkBtn(label) {
+    var b = document.createElement('button');
+    b.textContent = label;
+    b.style.cssText = 'padding:8px 14px;font-size:1em;border-radius:6px;border:1px solid #556;background:#1a2250;color:#fff;cursor:pointer;';
+    row.appendChild(b);
+    return b;
+  }
+  var gatherBtn = mkBtn('Gather the flock');
+  var scatterBtn = mkBtn('Scatter');
+
+  var status = document.createElement('p');
+  status.style.cssText = 'margin:6px 0;min-height:1.3em;font-size:0.95em;';
+  status.textContent = 'Tap a star to send the dog.';
+  host.appendChild(status);
+
+  var stars = [];
+  var i;
+  for (i = 0; i < 5; i++) {
+    stars.push({ x: 90 + i * 115, y: 46 + (i % 2) * 22, lit: 0, ang: i * 1.2 });
   }
 
-  function beep(freq) {
-    try {
-      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
-      var o = audio.createOscillator();
-      var g = audio.createGain();
-      o.type = 'sine';
-      o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, audio.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.2, audio.currentTime + 0.03);
-      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.7);
-      o.connect(g); g.connect(audio.destination);
-      o.start(); o.stop(audio.currentTime + 0.75);
-    } catch (e) { /* sound not available, fine */ }
+  var sheep = [];
+  var cx0 = 330, cy0 = 215;
+  for (i = 0; i < 5; i++) {
+    sheep.push({ x: cx0 + Math.cos(i * 1.26) * 70, y: cy0 + Math.sin(i * 1.26) * 38, vx: 0, vy: 0 });
   }
 
-  // Where does star i sit right now? It slides toward a cluster centre as herd progress grows.
-  function pos(i) {
-    var s = stars[i];
-    var cx = 300, cy = 170;
-    var pull = (t * (0.35 + 0.6 * (eye / 100)));
-    if (!lit[i]) pull = 0;
-    return { x: s.x + (cx - s.x) * pull, y: s.y + (cy - s.y) * pull };
+  var dog = { on: false, x: 40, y: 260, t: 0, from: 0, startAng: 0 };
+  var gather = 0; // target tightness 0..1
+  var tight = 0;
+
+  function pickStar(ex, ey) {
+    var r = cv.getBoundingClientRect();
+    var x = (ex - r.left) * (W / r.width);
+    var y = (ey - r.top) * (H / r.height);
+    for (var k = 0; k < stars.length; k++) {
+      var dx = x - stars[k].x, dy = y - stars[k].y;
+      if (dx * dx + dy * dy < 26 * 26) return k;
+    }
+    return -1;
   }
 
-  function collie() {
-    // runs a wide ellipse around the cluster centre while herding
-    var a = t * Math.PI * 2 * 1.5;
-    var rx = 210 - 90 * t, ry = 95 - 40 * t;
-    return { x: 300 + Math.cos(a) * rx, y: 170 + Math.sin(a) * ry };
+  function sendDog(k) {
+    stars[k].lit = 1;
+    dog.on = true; dog.t = 0; dog.from = k;
+    dog.startAng = Math.atan2(260 - cy0, 40 - cx0);
+    gather = Math.min(1, gather + 0.35);
+    status.textContent = 'The dog runs wide round the flock. The flock bunches up.';
   }
 
-  function draw(ctx) {
-    ctx.clearRect(0, 0, W, H);
-    var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#0a0f20'); g.addColorStop(1, '#1b2340');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // hillside
-    ctx.fillStyle = '#0d1a14';
+  cv.addEventListener('click', function (e) {
+    var k = pickStar(e.clientX, e.clientY);
+    if (k >= 0) sendDog(k);
+  });
+  gatherBtn.addEventListener('click', function () {
+    gather = 1; dog.on = true; dog.t = 0;
+    for (var k = 0; k < stars.length; k++) stars[k].lit = 1;
+    status.textContent = 'All five stars lit. The flock is in a tight bunch.';
+  });
+  scatterBtn.addEventListener('click', function () {
+    gather = 0; dog.on = false;
+    for (var k = 0; k < stars.length; k++) stars[k].lit = 0;
+    status.textContent = 'The flock spreads out again.';
+  });
+
+  function step() {
+    var k;
+    tight += (gather - tight) * 0.02;
+    if (dog.on) {
+      dog.t += 0.012;
+      var ang = dog.startAng + dog.t * 5.5;
+      var rr = 150 - tight * 20;
+      dog.x = cx0 + Math.cos(ang) * rr * 1.5;
+      dog.y = cy0 + Math.sin(ang) * rr * 0.5;
+      if (dog.t > 1.3) { dog.on = false; }
+    }
+    for (k = 0; k < sheep.length; k++) {
+      var s = sheep[k];
+      var base = k * 1.26;
+      var spread = 1 - tight * 0.7;
+      var tx = cx0 + Math.cos(base) * 70 * spread + Math.sin(Date.now() / 900 + k) * 3;
+      var ty = cy0 + Math.sin(base) * 38 * spread + Math.cos(Date.now() / 1100 + k) * 2;
+      s.x += (tx - s.x) * 0.05;
+      s.y += (ty - s.y) * 0.05;
+    }
+    for (k = 0; k < stars.length; k++) {
+      stars[k].lit = Math.max(0, stars[k].lit - (gather > 0.9 ? 0 : 0.004));
+    }
+  }
+
+  function draw() {
+    ctx.fillStyle = '#05081a';
+    ctx.fillRect(0, 0, W, H);
+    var k;
+    // hill
+    ctx.fillStyle = '#0f1a2e';
     ctx.beginPath();
-    ctx.moveTo(0, H); ctx.lineTo(0, 235);
-    ctx.quadraticCurveTo(160, 200, 300, 240);
-    ctx.quadraticCurveTo(440, 270, W, 225);
-    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
-    // thread between lit stars, in order
+    ctx.moveTo(0, H);
+    ctx.quadraticCurveTo(W / 2, 140, W, H);
+    ctx.closePath();
+    ctx.fill();
+    // thread between lit stars
+    ctx.strokeStyle = 'rgba(255,220,140,0.5)';
+    ctx.lineWidth = 1.5;
     var prev = null;
-    ctx.strokeStyle = 'rgba(255,225,140,0.55)'; ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    for (var i = 0; i < stars.length; i++) {
-      if (!lit[i]) continue;
-      var p = pos(i);
-      if (prev) { ctx.lineTo(p.x, p.y); } else { ctx.moveTo(p.x, p.y); }
-      prev = p;
+    for (k = 0; k < stars.length; k++) {
+      if (stars[k].lit > 0.05) {
+        if (prev) { ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(stars[k].x, stars[k].y); ctx.stroke(); }
+        prev = stars[k];
+      }
     }
-    ctx.stroke();
     // stars
-    for (var j = 0; j < stars.length; j++) {
-      var q = pos(j);
-      ctx.beginPath();
-      ctx.arc(q.x, q.y, lit[j] ? 9 : 5, 0, Math.PI * 2);
-      ctx.fillStyle = lit[j] ? '#fff3b0' : '#7c86b8';
-      ctx.fill();
-      if (lit[j]) {
-        ctx.strokeStyle = 'rgba(255,243,176,0.35)'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(q.x, q.y, 14, 0, Math.PI * 2); ctx.stroke();
-      }
-      ctx.fillStyle = '#c9d0f5'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(stars[j].name, q.x, q.y + 26);
+    for (k = 0; k < stars.length; k++) {
+      var st = stars[k];
+      var rad = 6 + st.lit * 6;
+      ctx.fillStyle = st.lit > 0.05 ? 'rgba(255,230,150,' + (0.5 + st.lit * 0.5) + ')' : '#6a74a8';
+      ctx.beginPath(); ctx.arc(st.x, st.y, rad, 0, 6.2832); ctx.fill();
     }
-    // collie
-    if (herding) {
-      var c = collie();
-      ctx.fillStyle = '#111'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(c.x, c.y, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      // a little white blaze
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(c.x, c.y - 3, 2.5, 0, Math.PI * 2); ctx.fill();
-      // eye beam to the nearest lit star
-      var best = -1, bd = 1e9;
-      for (var k = 0; k < stars.length; k++) {
-        if (!lit[k]) continue;
-        var pk = pos(k); var d = (pk.x - c.x) * (pk.x - c.x) + (pk.y - c.y) * (pk.y - c.y);
-        if (d < bd) { bd = d; best = k; }
-      }
-      if (best >= 0) {
-        var pb = pos(best);
-        ctx.strokeStyle = 'rgba(180,220,255,' + (0.15 + 0.5 * (eye / 100)) + ')';
-        ctx.lineWidth = 1 + 2 * (eye / 100);
-        ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
-      }
+    // sheep
+    for (k = 0; k < sheep.length; k++) {
+      ctx.fillStyle = '#e6e6ee';
+      ctx.beginPath(); ctx.arc(sheep[k].x, sheep[k].y, 9, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#222';
+      ctx.beginPath(); ctx.arc(sheep[k].x + 7, sheep[k].y - 2, 3.2, 0, 6.2832); ctx.fill();
+    }
+    // dog
+    if (dog.on) {
+      ctx.fillStyle = '#f2c14e';
+      ctx.beginPath(); ctx.arc(dog.x, dog.y, 7, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = '#05081a';
+      ctx.beginPath(); ctx.arc(dog.x + 2, dog.y - 1, 1.6, 0, 6.2832); ctx.fill();
     }
   }
 
-  function init() {
-    if (document.getElementById('border-collie-sky-card')) return;
-    build();
-    var canvas = document.getElementById('bcs-canvas');
-    var ctx = canvas.getContext('2d');
-    var line = document.getElementById('bcs-line');
-    var herdBtn = document.getElementById('bcs-herd');
-    var resetBtn = document.getElementById('bcs-reset');
-    var eyeSl = document.getElementById('bcs-eye');
+  function loop() { step(); draw(); requestAnimationFrame(loop); }
+  loop();
 
-    function frame() {
-      if (herding) {
-        t += 0.004;
-        if (t >= 1) { t = 1; herding = false; herdBtn.textContent = 'Herd'; line.textContent = 'The flock is gathered. Nobody was touched (check).'; }
-      }
-      draw(ctx);
-      anim = requestAnimationFrame(frame);
-    }
+  var facts = document.createElement('div');
+  facts.style.cssText = 'margin-top:12px;padding:10px;background:#141a3a;border-radius:8px;font-size:0.9em;';
+  var fh = document.createElement('strong');
+  fh.textContent = 'Shaky facts (all unchecked)';
+  facts.appendChild(fh);
+  var ul = document.createElement('ul');
+  ul.style.cssText = 'margin:6px 0 0;padding-left:20px;';
+  var items = [
+    'Border collies are bred to herd sheep, and I think they work by staring and creeping, not biting (check).',
+    'The breed is said to come from the border country between England and Scotland (check).',
+    'People often call them very clever dogs, but how you measure that is shaky (check).',
+    'Herding dogs may be trained with whistles or voice commands from far away (check).'
+  ];
+  items.forEach(function (t) {
+    var li = document.createElement('li');
+    li.textContent = t;
+    ul.appendChild(li);
+  });
+  facts.appendChild(ul);
+  host.appendChild(facts);
 
-    canvas.addEventListener('click', function (e) {
-      var r = canvas.getBoundingClientRect();
-      var mx = (e.clientX - r.left) * (W / r.width);
-      var my = (e.clientY - r.top) * (H / r.height);
-      var hit = -1, bd = 26 * 26;
-      for (var i = 0; i < stars.length; i++) {
-        var p = pos(i);
-        var d = (p.x - mx) * (p.x - mx) + (p.y - my) * (p.y - my);
-        if (d < bd) { bd = d; hit = i; }
-      }
-      if (hit < 0) return;
-      lit[hit] = !lit[hit];
-      if (lit[hit]) { beep(stars[hit].note); line.textContent = stars[hit].name + ': ' + stars[hit].line; }
-      else { line.textContent = stars[hit].name + ' dims.'; }
-    });
-
-    herdBtn.addEventListener('click', function () {
-      if (herding) { herding = false; herdBtn.textContent = 'Herd'; line.textContent = 'The collie pauses.'; return; }
-      var any = lit.some(function (x) { return x; });
-      if (!any) { line.textContent = 'Light at least one sheep-star first.'; return; }
-      if (t >= 1) t = 0;
-      herding = true; herdBtn.textContent = 'Stop';
-      line.textContent = 'The collie runs wide, low and quiet (check).';
-    });
-
-    resetBtn.addEventListener('click', function () {
-      herding = false; t = 0; herdBtn.textContent = 'Herd';
-      for (var i = 0; i < lit.length; i++) lit[i] = false;
-      line.textContent = 'The flock scatters over the hill again.';
-    });
-
-    eyeSl.addEventListener('input', function () { eye = parseInt(eyeSl.value, 10) || 0; });
-
-    frame();
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  var anchor = document.querySelector('body > section:last-of-type') || document.body.lastElementChild;
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(host, anchor);
+  else document.body.appendChild(host);
 })();
