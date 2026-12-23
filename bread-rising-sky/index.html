@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bread rising sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Bread rising sky</h1>
+<p class="lead">A night kitchen under the stars. A lump of dough sits in a bowl. Knead it, let it rise, bake it, and Heera the gold dog-dot will come sniffing when the crust smells ready. Everything is made up for play, and every fact is marked (check).</p>
+<canvas id="c" width="720" height="380"></canvas>
+<div class="controls">
+  <button id="knead">Knead</button>
+  <button id="rest">Let it rest</button>
+  <button id="bake">Bake</button>
+  <button id="reset">New dough</button>
+  <label>Warmth <input id="warm" type="range" min="1" max="10" value="5"></label>
+  <label>Sound <input id="sound" type="checkbox"></label>
+</div>
+<p id="status">Tap Knead to start the dough.</p>
+<p id="stage" class="stage"></p>
+<section class="meters">
+  <div class="row"><span class="name">Gluten (stretch)</span><div class="track"><div id="mglu" class="fill glu"></div></div></div>
+  <div class="row"><span class="name">Rise</span><div class="track"><div id="mris" class="fill ris"></div></div></div>
+  <div class="row"><span class="name">Crust colour</span><div class="track"><div id="mcru" class="fill cru"></div></div></div>
+</section>
+<section class="meters">
+  <h2>Rainbow rise meter</h2>
+  <div id="rainbow" class="rainbow">
+    <div class="band"></div><div class="band"></div><div class="band"></div><div class="band"></div><div class="band"></div><div class="band"></div><div class="band"></div>
+  </div>
+  <p id="rbLabel" class="stage">No colour yet.</p>
+</section>
+<section class="facts">
+  <h2>Seven days of bread</h2>
+  <p class="stage">An invented log, one line per day as the loaf comes along (check).</p>
+  <ol id="daylog" class="daylog"></ol>
+</section>
+<section class="facts">
+  <h2>Shaky facts about bread</h2>
+  <ul>
+    <li>Yeast is a tiny living fungus that eats sugars in the dough and gives off carbon dioxide gas, which makes the loaf puff up (check).</li>
+    <li>Kneading is said to line up gluten, a stretchy protein network in wheat flour, so the dough can trap that gas (check).</li>
+    <li>A warmer spot is said to make dough rise faster, but too hot can harm the yeast (check).</li>
+    <li>The brown crust is often said to come from the Maillard reaction between sugars and proteins in the heat (check).</li>
+    <li>People are said to have been baking flatbreads for many thousands of years, long before modern ovens (check).</li>
+    <li>Sourdough is said to rise from a mix of wild yeast and friendly bacteria instead of packet yeast (check).</li>
+    <li>Dogs are often said to be drawn to the smell of fresh bread, though dough with raw yeast is said to be unsafe for them to eat (check).</li>
+    <li>A rainbow is said to be sunlight bent and split into colours by raindrops, and the usual count of seven colours is a human convention (check).</li>
+  </ul>
+</section>
+<script src="script.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>
