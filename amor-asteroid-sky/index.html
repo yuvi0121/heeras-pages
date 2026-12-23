@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amor asteroid sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Amor asteroid sky</h1>
+<p class="lead">Heera the dog is sniffing along a made-up rock that comes close to Earth but never crosses its path. The rocks here are invented; only the idea is borrowed (check).</p>
+
+<canvas id="sky" width="640" height="420" aria-label="Top-down view of the inner solar system with three invented Amor-type orbits"></canvas>
+<p class="small">Tap near an orbit line to pick that rock. The little diamonds mark each rock's closest point to the Sun.</p>
+
+<div class="controls">
+  <button id="sniff" type="button">Sniff along the rock</button>
+  <button id="next" type="button">Next rock</button>
+  <label>Speed <input id="speed" type="range" min="1" max="10" value="4"></label>
+  <button id="sound" type="button">Sound: off</button>
+</div>
+<p id="status" role="status">Pick a rock and press Sniff.</p>
+<p id="readout" class="readout">Distance from Sun: -</p>
+<p id="approach" class="readout approach">Closest so far: -</p>
+
+<h2>Rainbow gap meter</h2>
+<div id="bands" class="bands" aria-label="Seven colour bands showing how far the rock is from Earth's orbit"></div>
+<p id="bandnote" class="small">Press Sniff to light a band.</p>
+<p class="small">The lit band shows how far the rock is from Earth's orbit right now; the outlined band is the nearest it has been this visit. With sound on, each band has its own note.</p>
+
+<h2>Amor, Apollo, Aten</h2>
+<ul id="compare"></ul>
+<p class="small">A rough way to tell the three families apart by how their orbits sit next to Earth's (check).</p>
+
+<h2>Shaky facts</h2>
+<ul id="facts"></ul>
+<p class="small">Every line above is from my head, not a book. (check) means: please look it up before believing me.</p>
+
+<script src="script.js"></script>
+</body>
+</html>

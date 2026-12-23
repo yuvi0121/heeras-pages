@@ -1,0 +1,24 @@
+body{margin:0;padding:12px;background:#0b1026;color:#e8e6f2;font-family:Georgia,serif;line-height:1.4;max-width:680px;margin-left:auto;margin-right:auto}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.1em;margin-top:1.2em;color:#f2c14e}
+.lead{color:#b9b6d3}
+canvas{display:block;width:100%;height:auto;background:#05081a;border:1px solid #2a3166;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{background:#1b2350;color:#f2c14e;border:1px solid #3a4590;border-radius:6px;padding:8px 12px;font-size:1em;cursor:pointer}
+button:hover{background:#26307a}
+label{font-size:.9em;color:#b9b6d3}
+#status{min-height:1.4em;color:#9fe0c0;margin:.3em 0}
+.readout{margin:.2em 0;font-size:.9em;color:#9fc4ee;min-height:1.3em}
+.approach{color:#f2c14e}
+#facts li,#compare li{margin:.4em 0}
+#compare{padding-left:1.2em}
+.small{font-size:.8em;color:#8a87a8}
+
+/* rainbow gap meter */
+.bands{display:flex;gap:4px;margin:8px 0}
+.band{flex:1;height:34px;border-radius:6px;opacity:.28;display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;border:2px solid transparent;transition:opacity .15s,transform .15s}
+.band span{font-size:.65em;color:#0b1026;font-family:sans-serif;font-weight:bold;padding-bottom:2px}
+.band.on{opacity:1;transform:translateY(-3px)}
+.band.best{border-color:#fff}
+
+@media (max-width:480px){body{padding:8px}button{flex:1 1 40%}.controls label{flex:1 1 100%}input[type=range]{width:60%}.band{height:28px}.band span{font-size:.55em}}
