@@ -1,0 +1,12 @@
+body{background:#0b1026;color:#e8ecff;font-family:Georgia,serif;max-width:700px;margin:0 auto;padding:12px}
+h1{font-size:1.5rem;margin:.3em 0}
+.lead{color:#aab4e0}
+canvas{width:100%;height:auto;background:#060a1a;border-radius:10px;display:block;touch-action:manipulation}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button{background:#e6b422;color:#1a1400;border:0;border-radius:8px;padding:10px 14px;font-size:1rem;cursor:pointer}
+button:hover{background:#f3c940}
+#status{color:#9fe3b0;font-style:italic}
+.card{background:#141b3d;border-radius:10px;padding:8px 16px;margin-top:12px}
+.card h2{font-size:1.1rem}
+.card li{margin:8px 0;line-height:1.4}
+@media(max-width:480px){h1{font-size:1.25rem}button{padding:12px}}
