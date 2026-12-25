@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akkadian Empire Sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Akkadian Empire Sky</h1>
+<p class="lead">Heera the gold dog-dot walks between city-stars on a river map, while the Moon keeps a month. Everything here is an invented toy; facts are tagged (check).</p>
+
+<section>
+<h2>The river map</h2>
+<canvas id="map" width="360" height="220"></canvas>
+<div class="row">
+<button id="walk">Send Heera to the next city</button>
+<button id="reset">Back to the start</button>
+</div>
+<p id="mapmsg" class="stage">Tap a city-star, or press the button. The Akkadian Empire is usually said to have been founded by Sargon of Akkad, around the 24th to 23rd century BCE (check).</p>
+</section>
+
+<section>
+<h2>A month by the Moon</h2>
+<canvas id="moon" width="360" height="120"></canvas>
+<label>Day of the month <input id="day" type="range" min="0" max="29" value="0"></label>
+<div class="row"><button id="play">Play the month</button></div>
+<p id="moonmsg" class="stage"></p>
+</section>
+
+<section>
+<h2>Rainbow tablet</h2>
+<p class="stage">Seven clay bands, one for each day of a week-like count. Tap a band to hear it. Whether the Akkadians counted weeks like this is not something I know (check).</p>
+<div id="bands"></div>
+</section>
+
+<section>
+<h2>Two lights close together</h2>
+<canvas id="conj" width="360" height="100"></canvas>
+<label>Gap between two wandering lights <input id="gap" type="range" min="0" max="100" value="60"></label>
+<p id="conjmsg" class="stage"></p>
+</section>
+
+<section>
+<h2>Facts, shaky ones</h2>
+<ul id="facts"></ul>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
