@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale music sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Scale music sky</h1>
+<p class="lead">A scale is a ladder of notes. Pick one, tap its stars to hear them, or send the gold dog-dot sniffing up and down. Everything here is made up for play, and every fact is marked (check).</p>
+<canvas id="c" width="720" height="360"></canvas>
+<div id="kb" class="kb" aria-label="keyboard strip"></div>
+<div class="controls">
+  <label>Scale <select id="scale"></select></label>
+  <label>Root <select id="root"></select></label>
+  <button id="up">Sniff up</button>
+  <button id="down">Sniff down</button>
+  <button id="stop">Stop</button>
+</div>
+<div class="controls">
+  <label>Tempo <input id="tempo" type="range" min="1" max="10" value="5"></label>
+  <label>Note length <select id="notelen">
+    <option value="0.5">Short</option>
+    <option value="1" selected>Normal</option>
+    <option value="2">Long</option>
+  </select></label>
+  <label>Sound <input id="sound" type="checkbox" checked></label>
+  <label>Show steps <input id="steps" type="checkbox" checked></label>
+  <label>Smell mode <input id="smellmode" type="checkbox"></label>
+  <label>Jianpu shows my melody <input id="jpmode" type="checkbox"></label>
+</div>
+<p id="scentcard" class="scentcard"></p>
+<div id="jianpu" class="jianpu" aria-label="jianpu numbered notation"></div>
+<div class="controls rec">
+  <button id="rec">Record</button>
+  <button id="playrec">Play melody</button>
+  <button id="loop">Loop: off</button>
+  <button id="copyrec">Copy as text</button>
+  <button id="clearrec">Clear</button>
+  <span id="recinfo" class="recinfo">Melody: empty</span>
+</div>
+<p id="melodytext" class="melodytext"></p>
+<p id="status">Tap a star to hear it.</p>
+<p id="pattern" class="pattern"></p>
+<section class="facts">
+  <h2>Shaky facts about scales</h2>
+  <ul>
+    <li>A scale is a set of notes arranged by pitch, going up or down (check).</li>
+    <li>The major scale is said to have seven different notes before the octave repeats (check).</li>
+    <li>The major scale is often written as whole, whole, half, whole, whole, whole, half steps (check).</li>
+    <li>A mode is said to be a scale started from a different note of another scale; Dorian is often described as a major scale started on its second note (check).</li>
+    <li>Mixolydian is often described as a major scale with a flattened seventh note (check).</li>
+    <li>A pentatonic scale has five notes per octave (check).</li>
+    <li>The blues scale is often described as a minor pentatonic with one added in-between note (check).</li>
+    <li>The whole-tone scale uses only steps of two semitones and is said to sound dreamy (check).</li>
+    <li>In equal temperament an octave is said to be split into twelve equal semitones (check).</li>
+    <li>Jianpu is a numbered notation, often said to be popular in China, where 1 to 7 stand for the degrees of a scale and dots above or below show the octave (check).</li>
+    <li>Dogs are often said to have far more smell receptors than people, but the exact numbers vary by source (check).</li>
+  </ul>
+</section>
+<script src="script.js"></script>
+<script src="smell.js"></script>
+<script src="jianpu.js"></script>
+</body>
+</html>

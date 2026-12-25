@@ -1,0 +1,36 @@
+body{margin:0;padding:12px;background:#0b1020;color:#e8e6f0;font-family:Georgia,serif;line-height:1.4;max-width:760px;margin-left:auto;margin-right:auto}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em}
+.lead{color:#b9b6d0}
+canvas{width:100%;height:auto;background:#05081a;border:1px solid #2a3158;border-radius:8px;touch-action:manipulation;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+button,select{background:#26305e;color:#ffe9a8;border:1px solid #55609a;border-radius:6px;padding:8px 14px;font-size:1em;cursor:pointer}
+button:hover{background:#34407a}
+label{font-size:.9em;color:#b9b6d0}
+#status{min-height:1.4em;color:#ffe9a8}
+.pattern{color:#9fd8ff;font-size:.95em;margin:.2em 0 .8em}
+.rec button.on{background:#7a2a3a;border-color:#ff8a9a;color:#fff}
+#loop.on{background:#2a5a7a;border-color:#9fd8ff;color:#fff}
+.recinfo{font-size:.9em;color:#9fd8ff}
+.melodytext{font-family:monospace;font-size:.9em;color:#ffe9a8;word-break:break-word;margin:.2em 0;min-height:1.2em}
+.scentcard{min-height:1.4em;margin:.2em 0 .6em;padding:4px 10px;border-left:3px solid #ffd24a;color:#ffe9a8;font-size:.95em}
+.scentcard:empty{border-left-color:transparent}
+.jianpu{background:#121832;border:1px solid #2a3158;border-radius:8px;padding:8px 14px;margin:8px 0}
+.jptitle{color:#9fd8ff;font-size:.9em;margin-bottom:4px}
+.jprow{display:flex;flex-wrap:wrap;gap:6px}
+.jp{display:inline-flex;flex-direction:column;align-items:center;min-width:26px;padding:2px 6px;border-radius:5px;background:#1a2146;border:1px solid #33407a;color:#cfd6ff}
+.jp.on{background:#ffe9a8;color:#1a2146;border-color:#fff}
+.jpup{font-size:1em;line-height:.8;height:.9em;color:#ffd24a}
+.jp.on .jpup{color:#7a4a00}
+.jpn{font-size:1.25em;font-family:monospace;font-weight:bold}
+.jpn i{font-size:.6em;font-style:normal;color:#ff9fb0;margin-right:1px}
+.jpnote{font-size:.8em;color:#8a90b8;margin-top:6px}
+.kb{display:flex;gap:3px;margin:8px 0;flex-wrap:nowrap}
+.key{flex:1 1 0;min-width:0;padding:14px 0;font-size:.75em;border-radius:4px;background:#1a2146;color:#7b83b0;border:1px solid #33407a}
+.key.black{background:#0e1230;color:#5b6290}
+.key.in{background:#3a4688;color:#ffe9a8;border-color:#8a96e0}
+.key.in.black{background:#2c3670}
+.key.lit{background:#ffe9a8;color:#1a2146;border-color:#fff}
+.facts{background:#121832;border:1px solid #2a3158;border-radius:8px;padding:6px 16px}
+.facts li{margin:.4em 0}
+@media(max-width:480px){h1{font-size:1.25em}.controls button{flex:1 1 40%}.key{font-size:.6em;padding:12px 0}.jpn{font-size:1.1em}}
