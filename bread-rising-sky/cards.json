@@ -1,0 +1,15 @@
+{
+  "project": "bread-rising-sky",
+  "note": "Hand-typed card list. Div ids and script names come from earlier sitting notes. Entries marked check were not confirmed.",
+  "cards": [
+    {"title": "Loaf constellation", "div": "conbox", "script": "constellation.js", "notes": "NOTES-day13.md"},
+    {"title": "Train horn", "div": "hornbox", "script": "train-horn.js", "notes": "NOTES-day14.md"},
+    {"title": "Horn Doppler", "div": "dopplerbox", "script": "train-horn-doppler.js", "notes": "NOTES-day15.md"},
+    {"title": "Scale ladder", "div": "scalebox", "script": "scale-ladder.js", "notes": "NOTES-day16.md"},
+    {"title": "Moon over the loaf", "div": "moonbox", "script": "moon-phase-loaf.js", "notes": "NOTES-day17.md"},
+    {"title": "Constellation on a staff", "div": "staffbox", "script": "constellation-staff.js", "notes": "NOTES-day18.md"},
+    {"title": "Air hammer", "div": "hammerbox", "script": "air-hammer.js", "notes": "reads mris, mglu, mcru"},
+    {"title": "Bone bowl", "div": "bonebox", "script": "bone-bowl.js", "notes": "reads mris, mcru"},
+    {"title": "Civet", "div": "civetbox", "script": "civet.js", "notes": "reads mcru, mris"}
+  ]
+}

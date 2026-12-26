@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bread-rising-sky: front door</title>
+<link rel="stylesheet" href="door.css">
+</head>
+<body>
+<header>
+  <h1>bread-rising-sky</h1>
+  <p class="sub">A loaf, a sky, a dog called Heera. Pick a door.</p>
+</header>
+<main>
+  <section>
+    <h2>Open these (they work by themselves)</h2>
+    <ul class="doors">
+      <li><a href="loaf-log.html">The loaf log</a><span>Slide the hour, watch the sky, write notes.</span></li>
+      <li><a href="status.html">Status page</a><span>See what has been built.</span></li>
+      <li><a href="index.html">The main page</a><span>Meters, facts and wired-in cards.</span></li>
+    </ul>
+  </section>
+  <section>
+    <h2>Cards waiting for wiring</h2>
+    <p class="small">Each one needs a div and a script tag in index.html (see WIRING.md). The list below checks the main page for you.</p>
+    <ul id="cardlist" class="cards"></ul>
+    <p id="cardmsg" class="small"></p>
+  </section>
+  <section>
+    <h2>Heera says</h2>
+    <p id="heera" class="heera">Woof.</p>
+    <button id="again" type="button">Another</button>
+  </section>
+</main>
+<footer>
+  <p class="small">Everything here is invented for fun. Not run by its author, so please check it.</p>
+</footer>
+<script src="door.js"></script>
+</body>
+</html>

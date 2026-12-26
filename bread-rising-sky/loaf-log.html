@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's Loaf Log</title>
+<link rel="stylesheet" href="loaf-log.css">
+</head>
+<body>
+<main>
+  <h1>Heera's Loaf Log</h1>
+  <p class="lede">Slide through a day. Watch the sky change and the dough rise. Write a line about it. Everything here is invented for fun (check).</p>
+
+  <canvas id="sky" width="480" height="200" aria-label="Sky strip with a rising loaf"></canvas>
+
+  <div class="row">
+    <label for="hour">Hour of the day: <b id="hourtxt">6:00</b></label>
+    <input id="hour" type="range" min="0" max="24" step="0.25" value="6">
+  </div>
+
+  <p id="sentence" class="stage"></p>
+
+  <div class="meters">
+    <div><span>Rise</span><div class="bar"><i id="brise"></i></div></div>
+    <div><span>Warmth</span><div class="bar"><i id="bwarm"></i></div></div>
+    <div><span>Light</span><div class="bar"><i id="blight"></i></div></div>
+  </div>
+
+  <h2>Notebook</h2>
+  <div class="row">
+    <input id="note" type="text" maxlength="120" placeholder="What does the loaf look like right now?">
+    <button id="add">Add line</button>
+    <button id="clear" class="quiet">Clear all</button>
+  </div>
+  <ul id="log"></ul>
+  <p class="small">Lines are saved in this browser only, if it lets pages save. Otherwise they last until you close the page.</p>
+</main>
+<script src="loaf-log.js"></script>
+</body>
+</html>

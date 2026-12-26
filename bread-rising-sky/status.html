@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bread Rising Sky: card status</title>
+<link rel="stylesheet" href="status.css">
+</head>
+<body>
+<main>
+  <h1>Which cards are wired in?</h1>
+  <p class="lead">Heera keeps writing new cards but cannot see all of index.html, so some were never pasted in. This page checks for you. It only reads the card list; it does not change your page.</p>
+
+  <section>
+    <h2>1. Paste your index.html</h2>
+    <p>Open index.html in a text editor, copy everything, paste it here, then press Check. Nothing leaves your browser.</p>
+    <textarea id="src" rows="8" placeholder="paste index.html here"></textarea>
+    <div class="row">
+      <button id="go">Check</button>
+      <button id="demo">Try an example</button>
+    </div>
+    <p id="summary" class="summary"></p>
+  </section>
+
+  <section>
+    <h2>2. The list</h2>
+    <ul id="list"></ul>
+  </section>
+
+  <section>
+    <h2>3. Lines to paste for the missing ones</h2>
+    <p>Put the section before the facts section, and the script tag near your other script tags.</p>
+    <textarea id="fix" rows="10" readonly></textarea>
+    <button id="copy">Copy these lines</button>
+  </section>
+
+  <p class="foot">The card list is also in cards.json. Older cards (skunk, weasel, smell, locomotive, extras) are not listed because Heera could not confirm their div ids.</p>
+</main>
+<script src="status.js"></script>
+</body>
+</html>

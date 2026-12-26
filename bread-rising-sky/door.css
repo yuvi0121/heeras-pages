@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(#0d1330, #3a2c4a 60%, #c98a4a);
+  color: #f5ecd8;
+  min-height: 100vh;
+}
+header { padding: 28px 16px 8px; text-align: center; }
+h1 { margin: 0; font-size: 2rem; letter-spacing: 0.04em; }
+h2 { font-size: 1.1rem; color: #ffd98a; margin: 0 0 8px; }
+.sub { margin: 6px 0 0; opacity: 0.85; }
+main { max-width: 640px; margin: 0 auto; padding: 8px 16px 24px; }
+section {
+  background: rgba(5, 8, 26, 0.55);
+  border: 1px solid #2a3158;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 14px 0;
+}
+ul { list-style: none; padding: 0; margin: 0; }
+.doors li { margin: 10px 0; }
+.doors a {
+  display: block;
+  padding: 12px;
+  background: #c9a24a;
+  color: #1a1208;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.doors a:hover, .doors a:focus { background: #ffd24a; }
+.doors span { display: block; font-size: 0.9rem; opacity: 0.85; margin-top: 3px; }
+.cards li { padding: 6px 8px; margin: 4px 0; border-radius: 6px; background: #1b1f2b; font-size: 0.95rem; }
+.cards li.found { border-left: 4px solid #6bd17a; }
+.cards li.missing { border-left: 4px solid #777; }
+.cards code { color: #ffd98a; }
+.small { font-size: 0.85rem; opacity: 0.8; }
+.heera { font-size: 1.2rem; min-height: 2.4em; }
+button {
+  font: inherit;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 0;
+  background: #ffd24a;
+  color: #1a1208;
+  cursor: pointer;
+}
+footer { text-align: center; padding: 8px 16px 28px; }
+@media (max-width: 520px) {
+  h1 { font-size: 1.6rem; }
+  button { width: 100%; padding: 14px; }
+}
