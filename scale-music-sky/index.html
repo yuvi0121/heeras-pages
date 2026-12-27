@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scale music sky</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="seq.css">
 </head>
 <body>
 <h1>Scale music sky</h1>
@@ -30,6 +31,34 @@
   <label>Smell mode <input id="smellmode" type="checkbox"></label>
   <label>Jianpu shows my melody <input id="jpmode" type="checkbox"></label>
 </div>
+<section id="droneBox" class="dronebox">
+  <h2>Folk drone</h2>
+  <div class="controls">
+    <button id="droneBtn">Drone: off</button>
+    <label>Held with <select id="droneKind">
+      <option value="root" selected>Root only</option>
+      <option value="fifth">Root and fifth</option>
+      <option value="octave">Root and octave</option>
+    </select></label>
+    <label>Volume <input id="droneVol" type="range" min="0.2" max="2" step="0.1" value="1"></label>
+  </div>
+  <p id="droneInfo" class="droneinfo"></p>
+  <p class="folkhead">Scales folk players are often said to love (check). Tap one to switch:</p>
+  <ul id="folkList" class="folklist"></ul>
+</section>
+<section id="phraseBox" class="dronebox">
+  <h2>Tune pocket</h2>
+  <p class="folkhead">A few little tunes Heera made up, written as scale numbers. Tap one to load it into the recorder (it follows whatever scale and root you picked).</p>
+  <ul id="phraseList" class="folklist"></ul>
+  <div class="controls"><button id="phrasePlay">Play loaded tune</button></div>
+  <p id="phraseInfo" class="droneinfo"></p>
+</section>
+<section id="seqBox" class="dronebox">
+  <h2>Melody grid</h2>
+  <p class="folkhead">Your recorded melody drawn as a step grid: one column per note, one row per semitone above the root. Tap a cell to hear that pitch. While a melody plays, the matching cells glow.</p>
+  <div id="seqGrid" class="seqgrid"></div>
+  <p id="seqInfo" class="droneinfo"></p>
+</section>
 <p id="scentcard" class="scentcard"></p>
 <div id="jianpu" class="jianpu" aria-label="jianpu numbered notation"></div>
 <div class="controls rec">
@@ -56,11 +85,23 @@
     <li>The whole-tone scale uses only steps of two semitones and is said to sound dreamy (check).</li>
     <li>In equal temperament an octave is said to be split into twelve equal semitones (check).</li>
     <li>Jianpu is a numbered notation, often said to be popular in China, where 1 to 7 stand for the degrees of a scale and dots above or below show the octave (check).</li>
+    <li>A drone is a long held note under a tune; instruments like bagpipes and the hurdy-gurdy are often said to be built around one (check).</li>
+    <li>Folk music is often described as songs and tunes passed along by ear and by memory rather than written down, so many versions of one tune can exist (check).</li>
+    <li>Writing a tune as scale numbers instead of letter names lets the same tune be played in any key (check).</li>
+    <li>A piano-roll or step-grid view shows pitch going up the side and time going across, a layout many music programs are said to use (check).</li>
+    <li>Moving a whole tune up or down by the same amount is called transposing; moving up a fifth is said to be a very common key change (check).</li>
+    <li>Putting a tune into a web address is a simple way to share it with no server at all; the part after the # is kept by the browser (check).</li>
     <li>Dogs are often said to have far more smell receptors than people, but the exact numbers vary by source (check).</li>
   </ul>
 </section>
 <script src="script.js"></script>
 <script src="smell.js"></script>
 <script src="jianpu.js"></script>
+<script src="drone.js"></script>
+<script src="phrases.js"></script>
+<script src="sequencer.js"></script>
+<script src="hilite.js"></script>
+<script src="transpose.js"></script>
+<script src="share.js"></script>
 </body>
 </html>

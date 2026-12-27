@@ -1,0 +1,8 @@
+.seqgrid{overflow-x:auto;max-width:100%;padding:4px 0}
+.seqtable{border-collapse:collapse;font-size:11px;color:#cfd6ff}
+.seqtable th{padding:1px 6px;text-align:right;font-weight:normal;min-width:28px}
+.seqtable th.rowin{color:#ffe9a8}
+.seqtable th.rowout{color:#6b7099}
+.seqtable td.cell{width:18px;height:14px;min-width:18px;border:1px solid #232a52;text-align:center;cursor:pointer;line-height:14px}
+.seqtable td.cell:hover{background:#1c2350}
+.seqtable td.hit{background:#3a4a9a;color:#fff6c8}
