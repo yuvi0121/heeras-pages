@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anticyclonic tornado sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Anticyclonic tornado sky</h1>
+<p class="lead">Most tornadoes in the northern hemisphere are said to spin counter-clockwise, called cyclonic. A rare few spin the other way, called anticyclonic. Here is a made-up funnel in a night sky. Tap to drop dust sparks, flip the hemisphere, add a companion funnel, or switch to a landspout, and watch Heera the gold dog-dot circle at a safe distance. Everything is invented for play, and every fact is marked (check).</p>
+<canvas id="c" width="720" height="380" tabindex="0" aria-label="Night sky with a tornado funnel"></canvas>
+<div class="controls">
+  <button id="flip">Spin: anticyclonic (clockwise)</button>
+  <button id="hemi">Hemisphere: north</button>
+  <button id="companion">Companion: off</button>
+  <button id="landspout">Landspout: off</button>
+</div>
+<div class="controls">
+  <button id="spark">Drop sparks</button>
+  <button id="clear">Clear sparks</button>
+  <label>Wind <input id="wind" type="range" min="1" max="10" value="5"></label>
+  <label>Funnel width <input id="width" type="range" min="1" max="10" value="4"></label>
+  <label>Sound <input id="sound" type="checkbox"></label>
+  <label>Show arrows <input id="arrows" type="checkbox" checked></label>
+</div>
+<p id="status">Tap the sky to drop a dust spark into the wind.</p>
+<p id="label" class="label"></p>
+<p id="rate" class="rate">Sparks dropped in the last 10 seconds: 0 (about 0 per second).</p>
+<section class="keys">
+  <h2>Keyboard shortcuts</h2>
+  <p>Click the page first (not inside a text box), then press a key. These just press the buttons above (invented layout, check).</p>
+  <ul class="keylist">
+    <li><kbd>F</kbd> flip spin</li>
+    <li><kbd>H</kbd> switch hemisphere</li>
+    <li><kbd>C</kbd> companion on/off</li>
+    <li><kbd>L</kbd> landspout on/off</li>
+    <li><kbd>S</kbd> drop sparks</li>
+    <li><kbd>X</kbd> clear sparks</li>
+    <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> wind up / down</li>
+    <li><kbd>&larr;</kbd> / <kbd>&rarr;</kbd> funnel narrower / wider</li>
+    <li><kbd>A</kbd> show/hide arrows</li>
+    <li><kbd>M</kbd> sound on/off</li>
+  </ul>
+  <p id="keyecho" class="small">Last key: none yet.</p>
+</section>
+<section class="tally">
+  <h2>Invented spin tally</h2>
+  <p>Draw a pretend storm season. Each button draws a funnel; the tally shows how often each spin turns up (made up, not real data) (check).</p>
+  <div class="controls"><button id="draw1">Draw 1 funnel</button><button id="draw20">Draw 20 funnels</button><button id="resettally">Reset tally</button></div>
+  <p id="tallytext" class="tallytext">No funnels drawn yet.</p>
+  <div class="bars"><div id="barcyc" class="bar cyc"></div><div id="baranti" class="bar anti"></div></div>
+  <p class="small">Left bar cyclonic, right bar anticyclonic.</p>
+</section>
+<section class="coriolis">
+  <h2>Coriolis vs the storm's own spin</h2>
+  <p>Two invented bars. The first is how big the Coriolis effect is at the size of a tornado. The second is the storm's own spin, taken from the wind and funnel-width sliders (check).</p>
+  <div class="cbars">
+    <div class="crow"><span class="cname">Coriolis at tornado scale</span><div class="ctrack"><div id="corbar" class="cfill cor"></div></div></div>
+    <div class="crow"><span class="cname">Storm's own spin</span><div class="ctrack"><div id="stormbar" class="cfill storm"></div></div></div>
+  </div>
+  <p id="cortext" class="tallytext"></p>
+  <p class="small">The real numbers are very different in size, and the bars here are only a picture of that idea, not measured values (check).</p>
+</section>
+<section class="facts">
+  <h2>Shaky facts about anticyclonic tornadoes</h2>
+  <ul>
+    <li>In the northern hemisphere most tornadoes are said to rotate counter-clockwise when seen from above (check).</li>
+    <li>An anticyclonic tornado rotates the opposite way, clockwise in the north (check).</li>
+    <li>Anticyclonic tornadoes are often said to be a small fraction, perhaps a few percent, of all tornadoes (check).</li>
+    <li>Some are said to form as a companion near a larger cyclonic tornado, spinning against it (check).</li>
+    <li>A landspout is said to be a weaker tornado that forms from a rotating column near the ground without a rotating supercell above, so its spin direction is less tied to a parent storm (check).</li>
+    <li>The Coriolis effect is often said to be too weak to decide spin direction at tornado scales, so the storm's own rotation matters more (check).</li>
+    <li>In the southern hemisphere the usual direction is said to be reversed, clockwise (check).</li>
+    <li>Tornadoes are rated by damage, not by spin direction, so spin does not change the rating (check).</li>
+    <li>Dogs are often said to sense a pressure drop before a storm and hide, though how well is unclear (check).</li>
+  </ul>
+</section>
+<section class="refs">
+  <h2>Where to read more (to verify)</h2>
+  <p>This page is a toy, so none of its numbers come from these sources. These are real kinds of places to look. I wrote the titles from memory, so check them before trusting them (check).</p>
+  <ul>
+    <li>The US National Weather Service and the Storm Prediction Center publish tornado safety and climatology pages (check).</li>
+    <li>The Enhanced Fujita scale is the damage-based rating system used in the United States (check).</li>
+    <li>Journals such as <em>Monthly Weather Review</em> and the <em>Bulletin of the American Meteorological Society</em> have papers on anticyclonic tornadoes and landspouts (check).</li>
+    <li>The book <em>Storm Chasing Handbook</em> style field guides describe companion and satellite tornadoes (exact title and author not confirmed) (check).</li>
+    <li>General encyclopedia articles on tornado, Coriolis force and landspout are a good starting point (check).</li>
+  </ul>
+</section>
+<script src="script.js"></script>
+<script>
+(function(){
+  // Add-on: reads existing controls only, does not touch script.js.
+  var windEl=document.getElementById('wind');
+  var widthEl=document.getElementById('width');
+  var rate=document.getElementById('rate');
+  var corbar=document.getElementById('corbar');
+  var stormbar=document.getElementById('stormbar');
+  var cortext=document.getElementById('cortext');
+  var canvas=document.getElementById('c');
+  var sparkBtn=document.getElementById('spark');
+  var keyecho=document.getElementById('keyecho');
+  var stamps=[];
+  function now(){return Date.now();}
+  function addStamps(n){var t=now();for(var i=0;i<n;i++)stamps.push(t);}
+  canvas.addEventListener('click',function(){addStamps(4);});
+  sparkBtn.addEventListener('click',function(){addStamps(30);});
+  document.getElementById('clear').addEventListener('click',function(){stamps=[];});
+  function update(){
+    var t=now();
+    stamps=stamps.filter(function(s){return t-s<10000;});
+    var n=stamps.length;
+    rate.textContent='Sparks dropped in the last 10 seconds: '+n+' (about '+(n/10).toFixed(1)+' per second).';
+    var w=parseInt(windEl.value,10);
+    var f=parseInt(widthEl.value,10);
+    // invented numbers for the picture only
+    var storm=Math.min(100,(w*7)+(f*3));
+    var cor=1.5; // always tiny at this scale in the picture
+    stormbar.style.width=storm+'%';
+    corbar.style.width=cor+'%';
+    cortext.textContent='In this toy the storm spin ('+Math.round(storm)+' out of 100) is far bigger than the Coriolis nudge (about '+cor+' out of 100), so the storm decides the direction (invented, check).';
+  }
+  windEl.addEventListener('input',update);
+  widthEl.addEventListener('input',update);
+  setInterval(update,500);
+  update();
+
+  // Keyboard shortcuts: they click the existing controls so script.js reacts as normal.
+  function bump(el,d){
+    var v=parseInt(el.value,10)+d;
+    var lo=parseInt(el.min,10),hi=parseInt(el.max,10);
+    if(v<lo)v=lo;if(v>hi)v=hi;
+    el.value=v;
+    el.dispatchEvent(new Event('input'));
+  }
+  function toggle(id){var el=document.getElementById(id);el.click();}
+  var map={
+    f:function(){document.getElementById('flip').click();return 'flip spin';},
+    h:function(){document.getElementById('hemi').click();return 'switch hemisphere';},
+    c:function(){document.getElementById('companion').click();return 'toggle companion';},
+    l:function(){document.getElementById('landspout').click();return 'toggle landspout';},
+    s:function(){sparkBtn.click();return 'drop sparks';},
+    x:function(){document.getElementById('clear').click();return 'clear sparks';},
+    a:function(){toggle('arrows');return 'toggle arrows';},
+    m:function(){toggle('sound');return 'toggle sound';},
+    ArrowUp:function(){bump(windEl,1);return 'wind up to '+windEl.value;},
+    ArrowDown:function(){bump(windEl,-1);return 'wind down to '+windEl.value;},
+    ArrowRight:function(){bump(widthEl,1);return 'funnel wider, '+widthEl.value;},
+    ArrowLeft:function(){bump(widthEl,-1);return 'funnel narrower, '+widthEl.value;}
+  };
+  document.addEventListener('keydown',function(ev){
+    var tag=(ev.target&&ev.target.tagName)||'';
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+    if(ev.ctrlKey||ev.metaKey||ev.altKey)return;
+    var k=ev.key.length===1?ev.key.toLowerCase():ev.key;
+    if(map.hasOwnProperty(k)){
+      ev.preventDefault();
+      var what=map[k]();
+      keyecho.textContent='Last key: '+ev.key+' ('+what+').';
+    }
+  });
+})();
+</script>
+</body>
+</html>

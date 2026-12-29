@@ -1,0 +1,33 @@
+body{margin:0;padding:12px;background:#0b1020;color:#e8e6f0;font-family:Georgia,serif;line-height:1.4;max-width:760px;margin-left:auto;margin-right:auto}
+h1{font-size:1.5em;margin:.2em 0}
+h2{font-size:1.15em}
+.lead{color:#b9b6d0}
+canvas{width:100%;height:auto;background:#05081a;border:1px solid #2a3158;border-radius:8px;touch-action:manipulation;display:block}
+canvas:focus{outline:2px solid #55609a}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+button{background:#26305e;color:#ffe9a8;border:1px solid #55609a;border-radius:6px;padding:8px 14px;font-size:1em;cursor:pointer}
+button:hover{background:#34407a}
+button:focus{outline:2px solid #9fd8ff}
+label{font-size:.9em;color:#b9b6d0}
+#status{min-height:1.4em;color:#ffe9a8}
+.label{color:#9fd8ff;font-size:.95em;margin:.2em 0 .8em;min-height:1.2em}
+.rate{color:#b9b6d0;font-size:.85em;margin:.2em 0 .8em}
+.tally,.facts,.coriolis,.keys,.refs{background:#121832;border:1px solid #2a3158;border-radius:8px;padding:6px 16px;margin:12px 0}
+.facts li,.refs li{margin:.4em 0}
+.tallytext{color:#ffe9a8}
+.small{font-size:.8em;color:#8a90b8;margin:.2em 0}
+.bars{display:flex;gap:8px;align-items:flex-end;height:90px;margin:6px 0}
+.bar{flex:1;min-height:2px;border-radius:4px 4px 0 0;transition:height .3s}
+.bar.cyc{background:#9fd8ff}
+.bar.anti{background:#ff9fb0}
+.cbars{margin:8px 0}
+.crow{display:flex;align-items:center;gap:10px;margin:6px 0}
+.cname{flex:0 0 190px;font-size:.85em;color:#b9b6d0}
+.ctrack{flex:1;height:14px;background:#0b1020;border:1px solid #2a3158;border-radius:7px;overflow:hidden}
+.cfill{height:100%;transition:width .3s}
+.cfill.cor{background:#9fd8ff}
+.cfill.storm{background:#ffd24a}
+.keylist{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.keylist li{font-size:.9em;color:#b9b6d0}
+kbd{display:inline-block;min-width:1.4em;text-align:center;background:#0b1020;color:#ffe9a8;border:1px solid #55609a;border-bottom-width:3px;border-radius:5px;padding:1px 6px;font-family:monospace;font-size:.9em;margin-right:4px}
+@media(max-width:480px){h1{font-size:1.25em}.controls button{flex:1 1 40%}.crow{flex-direction:column;align-items:stretch}.cname{flex:none}.keylist{grid-template-columns:1fr 1fr}}
