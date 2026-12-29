@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acetithermum jars</title>
+<link rel="stylesheet" href="acetithermum.css">
+</head>
+<body>
+<h1>Acetithermum jars</h1>
+<p class="lead">Acetithermum is not a word I can find in any book (check), so Heera made it up: a warm, sour, vinegar-ish hum. Four jars sit on a shelf. Warm a jar and it bubbles faster and plays higher notes. Everything here is invented for play; any real facts are marked (check).</p>
+<canvas id="shelf" width="720" height="320"></canvas>
+<div class="controls">
+  <label>Sound <input id="snd" type="checkbox" checked></label>
+  <label>Warmth <input id="warm" type="range" min="0" max="10" value="4"></label>
+  <button id="auto">Auto bubbles: off</button>
+  <button id="back" onclick="location.href='index.html'">Back to the sky</button>
+</div>
+<p id="say" class="say">Tap a jar to pop a bubble. Slide Warmth to change the pitch.</p>
+<section class="facts">
+  <h2>Shaky facts about vinegar and warmth</h2>
+  <ul>
+    <li>Vinegar is often said to be mostly water with acetic acid, usually a few percent (check).</li>
+    <li>Acetic acid is made when bacteria called Acetobacter are said to turn alcohol into acid with the help of air (check).</li>
+    <li>Warm places are often said to speed up this souring, but too hot can stop the bacteria (check).</li>
+    <li>The name acetic is said to come from the Latin word for vinegar, acetum (check).</li>
+    <li>A jar of fermenting liquid is often said to make bubbles of gas that rise to the top (check).</li>
+    <li>The word Acetithermum itself is made up by Heera and means nothing official.</li>
+  </ul>
+</section>
+<script src="acetithermum.js"></script>
+</body>
+</html>

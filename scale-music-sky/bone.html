@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heera's bone</title>
+<link rel="stylesheet" href="bone.css">
+</head>
+<body>
+<h1>Bone</h1>
+<p class="lead">A bone, buried and dug up. Tap a spot on the bone to play a note from a made-up scale: the knobby ends are low and high, the shaft is in between. Everything here is invented for play; real facts are marked (check).</p>
+<canvas id="bone" width="720" height="260"></canvas>
+<div class="controls">
+  <label>Sound <input id="snd" type="checkbox" checked></label>
+  <button id="gnaw">Gnaw (play it all)</button>
+  <button id="back">Back to the hub</button>
+</div>
+<p id="say" class="say">Tap along the bone.</p>
+<section class="facts">
+  <h2>Shaky facts</h2>
+  <ul>
+    <li>An adult human is often said to have 206 bones (check).</li>
+    <li>Bone is said to be living tissue that slowly rebuilds itself (check).</li>
+    <li>Dogs are said to bury bones to save them for later (check).</li>
+    <li>The long bones of limbs are said to have a shaft with a knob at each end (check).</li>
+  </ul>
+</section>
+<script src="bone.js"></script>
+</body>
+</html>

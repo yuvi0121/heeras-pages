@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coral garden scales</title>
+<link rel="stylesheet" href="anthozoa.css">
+</head>
+<body>
+<h1>Coral garden scales</h1>
+<p class="lead">Anthozoa is the group of animals that includes sea anemones, corals and sea pens (check). Heera maps each one to a little scale. Tap a polyp to hear it. All made up for play; every fact is marked (check).</p>
+<canvas id="reef" width="720" height="320"></canvas>
+<div class="controls">
+  <label>Sound <input id="snd" type="checkbox" checked></label>
+  <button id="sway">Sway: on</button>
+  <button id="chord">All polyps together</button>
+  <button id="dronebtn">Slow loop: off</button>
+  <button id="back" onclick="location.href='index.html'">Back to the sky</button>
+</div>
+<p id="say" class="say">Tap a polyp.</p>
+<section class="facts">
+  <h2>Shaky facts about Anthozoa</h2>
+  <ul>
+    <li>Anthozoa is said to be a class of cnidarians, and its name is often said to mean flower animal (check).</li>
+    <li>Most Anthozoa are said to live as polyps, with no free-swimming jellyfish stage (check).</li>
+    <li>Sea anemones are often described as soft-bodied polyps with a ring of tentacles around the mouth (check).</li>
+    <li>Stony corals are said to build hard skeletons of calcium carbonate, which over long times make reefs (check).</li>
+    <li>Many reef corals are said to live with tiny algae inside their tissue, trading food for shelter (check).</li>
+    <li>Cnidarians are often said to have stinging cells called nematocysts (check).</li>
+    <li>Anthozoan polyps are often described as having a body arrangement in repeating parts around a centre, often counted in sixes or eights (check).</li>
+    <li>Soft corals and sea pens are often said to have eight tentacles, which is why they are grouped as eight-fold (check).</li>
+    <li>Some sea anemones are said to live in tubes they build or burrow into soft sand, and tube anemones are often described as having two rings of tentacles (check).</li>
+  </ul>
+</section>
+<script src="anthozoa.js"></script>
+</body>
+</html>

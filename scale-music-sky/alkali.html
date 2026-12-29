@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alkali bench</title>
+<link rel="stylesheet" href="alkali.css">
+</head>
+<body>
+<h1>Alkali bench</h1>
+<p class="lead">An alkali is a substance that is the opposite of an acid (check). Heera has three test tubes of purple cabbage-style juice. Drip in acid (the red drops) and the colour slides toward red and the note drops low. Drip in alkali (the blue drops) and it slides toward green and the note climbs high. The colours are only a game; real facts are marked (check).</p>
+<canvas id="bench" width="720" height="340"></canvas>
+<div class="controls">
+  <label>Sound <input id="snd" type="checkbox" checked></label>
+  <button id="acid">Drip acid (down)</button>
+  <button id="base">Drip alkali (up)</button>
+  <button id="mix">Rinse all to neutral</button>
+  <button id="pour">Pour into next tube</button>
+  <button id="undo">Undo</button>
+  <button id="back" onclick="location.href='hub.html'">Back to the hub</button>
+</div>
+<p class="hint">Tap a tube to choose it (the chosen tube has a gold outline). Then use the buttons, or tap the tube again to hear its note. Keys: 1, 2, 3 choose a tube; Up and Down arrows drip alkali and acid; P pours; U undoes; R rinses.</p>
+<p id="say" class="say">Choose a tube.</p>
+<section class="facts">
+  <h2>Shaky facts about alkalis</h2>
+  <ul>
+    <li>Alkali is said to come from an Arabic word, al-qali, meaning the ashes of a plant (check).</li>
+    <li>A pH scale is often said to run from 0 to 14, with 7 as neutral, below 7 acidic and above 7 alkaline (check).</li>
+    <li>Baking soda is often described as mildly alkaline, and vinegar as mildly acidic (check).</li>
+    <li>Purple cabbage juice is said to turn pinkish-red in acid and bluish-green in alkali, so it is sometimes used as a home indicator (check).</li>
+    <li>An alkali that dissolves well in water is often called a base, and acids and bases are said to cancel each other when mixed in the right amounts (check).</li>
+    <li>Soap is often said to feel slippery because it is a little alkaline (check).</li>
+    <li>Mixing an acid with an alkali is often said to give something closer to neutral, which is why the Pour button here averages two tubes (check).</li>
+  </ul>
+</section>
+<script src="alkali.js"></script>
+</body>
+</html>

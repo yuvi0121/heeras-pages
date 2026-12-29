@@ -1,0 +1,11 @@
+body{background:#17140f;color:#f1e8d4;font-family:sans-serif;max-width:760px;margin:0 auto;padding:12px;line-height:1.45}
+h1{color:#f7efdc;margin:.3em 0}
+h2{color:#e0cfa5}
+.lead{color:#cbbf9f}
+#bone{width:100%;height:auto;background:#2a241a;border-radius:10px;display:block;touch-action:manipulation}
+.controls{margin:10px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{background:#5a4a2c;color:#fff6dc;border:1px solid #8a7240;border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{background:#74602f}
+.say{min-height:2.6em;color:#ffe9a8}
+.facts{background:#221c12;border-radius:10px;padding:4px 16px;margin-top:14px}
+.facts li{margin:6px 0;color:#d6c9a6}

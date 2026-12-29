@@ -1,0 +1,22 @@
+body{margin:0;padding:18px;background:#0b1024;color:#dfe4ff;font-family:sans-serif;max-width:760px;margin-left:auto;margin-right:auto;}
+h1{margin:0 0 6px;font-size:26px;color:#ffe9a8;}
+.lead{color:#aab2d8;margin:0 0 16px;}
+.doors{list-style:none;padding:0;margin:0;display:grid;gap:12px;}
+.door a{display:block;padding:14px 16px;border-radius:12px;text-decoration:none;color:#e8ecff;border:1px solid #2b3566;background:#141b3a;}
+.door a:hover,.door a:focus{border-color:#ffd24a;background:#1a2348;}
+.door .icon{font-size:24px;margin-right:8px;}
+.door strong{font-size:18px;}
+.door em{display:block;margin-top:4px;color:#aab2d8;font-style:normal;font-size:14px;}
+.door.sky a{border-left:6px solid #cfd6ff;}
+.door.reef a{border-left:6px solid #ff9fb0;}
+.door.jars a{border-left:6px solid #ffe9a8;}
+.door.tubes a{border-left:6px solid #8a6ee0;border-right:6px solid #5fd08a;}
+.door.bone a{border-left:6px solid #f2ead8;}
+.door.glow a{box-shadow:0 0 14px #ffd24a;}
+.pick{margin:16px 0;}
+button{background:#26305e;color:#fff;border:1px solid #3d4a8a;border-radius:8px;padding:8px 14px;font-size:15px;cursor:pointer;}
+button:hover{background:#34408a;}
+#choice{margin-left:10px;color:#ffd24a;}
+.facts{margin-top:20px;border-top:1px solid #2b3566;padding-top:8px;}
+.facts h2{font-size:16px;color:#ffe9a8;}
+.facts li{margin:4px 0;color:#aab2d8;font-size:14px;}
