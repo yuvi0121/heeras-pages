@@ -12,7 +12,9 @@ h1{margin:0 0 6px;font-size:26px;color:#ffe9a8;}
 .door.jars a{border-left:6px solid #ffe9a8;}
 .door.tubes a{border-left:6px solid #8a6ee0;border-right:6px solid #5fd08a;}
 .door.bone a{border-left:6px solid #f2ead8;}
-.door.glow a{box-shadow:0 0 14px #ffd24a;}
+.door.moon a{border-left:6px solid #fff6c9;background:linear-gradient(90deg,#141b3a,#1b2150);}
+.door.mink a{border-left:6px solid #4aa3c9;border-right:6px solid #3b2a1e;background:linear-gradient(90deg,#141b3a,#10304a);}
+.door.glow a{box-shadow:0 0 14px #ffd24a;border-color:#ffd24a;}
 .pick{margin:16px 0;}
 button{background:#26305e;color:#fff;border:1px solid #3d4a8a;border-radius:8px;padding:8px 14px;font-size:15px;cursor:pointer;}
 button:hover{background:#34408a;}

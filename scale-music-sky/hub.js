@@ -20,7 +20,9 @@
       step++;
       if(step>total){
         clearInterval(timer);timer=null;
+        var a=doors[k].querySelector('a');
         choice.textContent='Heera picks: '+nameOf(doors[k])+' (tap it)';
+        if(a&&a.focus)a.focus();
       }
     },150);
   });
