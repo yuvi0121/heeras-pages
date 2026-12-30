@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog sense of smell sky</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Dog sense of smell sky</h1>
+<p class="lead">Tap the sky to let a scent loose. Press Sniff and a gold dog-dot reads the plume: it samples left and right, turns toward the stronger smell, and casts about when it loses the trail. Turn on the glow to see where the smell is thickest. Try Day Stars: in daylight you cannot see the stars at all, but the dog can still smell them out. Everything here is invented for play, and every fact is marked (check).</p>
+<canvas id="c" width="720" height="420"></canvas>
+<div class="controls">
+  <button id="sniff">Sniff</button>
+  <button id="clear">Clear scents</button>
+  <button id="reset">Reset score</button>
+  <label>Wind <input id="wind" type="range" min="-10" max="10" value="4"></label>
+  <label>Nose power <input id="power" type="range" min="1" max="10" value="6"></label>
+  <label>Dog mode <select id="mode"><option value="nose">Nose (scent tracker)</option><option value="sight">Sight (Border Collie style)</option></select></label>
+  <label>Scent <select id="kind"><option value="normal">Lingering scent</option><option value="fast">Quick-fading scent</option></select></label>
+  <label><input id="heat" type="checkbox" checked> Scent glow</label>
+  <label><input id="drift" type="checkbox" checked> Shifting wind</label>
+  <label><input id="day" type="checkbox"> Day Stars (daytime sky)</label>
+</div>
+<p id="status">Tap the sky to release a scent.</p>
+<p id="score" class="score">Found: 0 | Day stars sniffed out: 0</p>
+<section class="facts">
+  <h2>Shaky facts about a dog's nose</h2>
+  <ul>
+    <li>Dogs are said to have many more smell receptors than people (check).</li>
+    <li>A dog's nose is said to take in air through separate routes for smelling and breathing (check).</li>
+    <li>Part of a dog's brain is said to be given over mostly to smell (check).</li>
+    <li>A wet nose may help catch scent and show wind direction (check).</li>
+    <li>Some breeds are said to follow trails better than others, and Border Collies may rely more on eyes (check).</li>
+    <li>Dogs sometimes seem to sniff in short bursts and may sweep a trail side to side, which is roughly what the gold dot does (check).</li>
+  </ul>
+</section>
+<section class="facts">
+  <h2>About Day Stars (check)</h2>
+  <ul>
+    <li>Stars are still up there in the daytime; the sun's scattered light just drowns them out for our eyes (check).</li>
+    <li>With a good telescope, a few of the brightest stars and planets can be found in daylight, if you know exactly where to point (check).</li>
+    <li>Dogs cannot really smell stars. In this toy the hidden stars give off pretend scent so the dog-dot can find what your eyes cannot (check, and mostly make-believe).</li>
+    <li>In Day Stars mode, tap to hide a star. Its glint stays invisible until the dog is close.</li>
+  </ul>
+</section>
+<section class="facts">
+  <h2>Nose and health, loosely (check)</h2>
+  <ul>
+    <li>A dry, warm nose is not always a sign of illness, and a cold wet nose is not a guarantee of health (check).</li>
+    <li>A nose that stays crusty, bleeds, or changes color for a long time is something a vet should look at (check).</li>
+    <li>Some dogs are said to be trained to notice smells linked to certain human health conditions (check).</li>
+    <li>Flat-faced breeds may have a harder time breathing and therefore smelling comfortably (check).</li>
+    <li>None of this is vet advice. It is a small sky toy, so ask a real vet about a real dog.</li>
+  </ul>
+</section>
+<script src="script.js"></script>
+</body>
+</html>
